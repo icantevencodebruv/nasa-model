@@ -1,0 +1,541 @@
+"""Typer CLI for the SpaceQA Artemis ABX suite."""
+
+from __future__ import annotations
+
+import json
+import platform
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, Optional, Sequence
+
+import typer
+from rich import print as rprint
+
+from abx.config.schema import (
+    AbxConfig,
+    BaseModelConfig,
+    Paths,
+    deep_merge_dicts,
+    load_config,
+    load_yaml_config,
+    save_yaml_config,
+)
+from abx.eval.compare import ComparisonSummary, compare_runs
+from abx.eval.pipeline import run_evaluations
+from abx.eval.types import EvalRunArtifacts
+from abx.io.datasets import load_chunk_metadata, load_niche_dataset
+from abx.io.validators import validate_niche_samples
+from abx.io.sinks import save_manifest, serialize_payload, write_csv, write_json, write_jsonl
+from abx.models.hf_local_adapter import HFLocalAdapter
+from abx.models.interfaces import ModelInterface
+from abx.models.vllm_adapter import VLLMAdapter
+from abx.report.figures import (
+    plot_comparison_deltas,
+    plot_general_accuracy,
+    plot_spaceqa_metrics,
+)
+from abx.report.render import build_comparison_report, build_eval_report
+from abx.tune.data_prep import prepare_lora_datasets
+from abx.tune.lora_trainer import train_lora
+from abx.utils.env import ensure_mps_available
+from abx.utils.logging import configure_logging, get_logger
+from abx.utils.seeding import set_global_seeds
+
+
+app = typer.Typer(
+    name="abx",
+    help="SpaceQA Artemis A/B evaluation and fine-tuning toolkit.",
+    no_args_is_help=True,
+)
+
+
+LOG = get_logger(__name__)
+DEFAULT_CONFIG_PATH = Path("abx.yml")
+DEFAULTS_FILE = Path(__file__).resolve().parents[1] / "abx" / "config" / "defaults.yaml"
+
+
+@app.callback()
+def main(
+    ctx: typer.Context,
+    config_path: Path = typer.Option(
+        DEFAULT_CONFIG_PATH,
+        "--config",
+        help="Path to configuration YAML.",
+    ),
+) -> None:
+    """Initialize logging and runtime checks."""
+    configure_logging()
+    try:
+        ensure_mps_available()
+    except RuntimeError as err:
+        typer.echo(f"[red]MPS check failed:[/red] {err}")
+        raise typer.Exit(code=1) from err
+    ctx.obj = {"config_path": config_path}
+
+
+@app.command("configure")
+def configure_command(
+    ctx: typer.Context,
+    base_model_id: Optional[str] = typer.Option(
+        None, help="Base model identifier (e.g. Qwen/Qwen2.5-1.5B-Instruct)."
+    ),
+    vllm_base_url: Optional[str] = typer.Option(
+        None, help="Base URL for the vLLM OpenAI-compatible endpoint."
+    ),
+    niche_dataset: Optional[Path] = typer.Option(
+        None, help="Path to the niche SpaceQA dataset JSONL."
+    ),
+    niche_task_type: Optional[str] = typer.Option(
+        None, help="Task type for the niche dataset (default: qa)."
+    ),
+) -> None:
+    """Write or update abx.yml configuration file."""
+    config_path: Path = ctx.obj["config_path"]
+    base_config = load_yaml_config(DEFAULTS_FILE)
+    if config_path.exists():
+        current = load_yaml_config(config_path)
+        base_config = deep_merge_dicts(base_config, current)
+
+    if base_model_id:
+        base_config.setdefault("models", {}).setdefault("base", {})["model_id"] = base_model_id
+    if vllm_base_url:
+        models_cfg = base_config.setdefault("models", {})
+        models_cfg.setdefault("base", {})["vllm_base_url"] = vllm_base_url
+        models_cfg.setdefault("tuned", {})["vllm_base_url"] = vllm_base_url
+    if niche_dataset:
+        base_config.setdefault("eval", {}).setdefault("niche", {})["dataset"] = str(niche_dataset)
+    if niche_task_type:
+        base_config.setdefault("eval", {}).setdefault("niche", {})["task_type"] = niche_task_type
+
+    config = AbxConfig.model_validate(base_config)
+    save_yaml_config(config.dump_dict(), config_path)
+    typer.echo(f"[green]Configuration written to {config_path}[/green]")
+
+
+@app.command("eval-base")
+def eval_base(
+    ctx: typer.Context,
+    run_root: Optional[Path] = typer.Option(
+        None,
+        help="Existing run directory to reuse. Defaults to creating a new timestamped run.",
+    ),
+) -> None:
+    """Run base model evaluations."""
+    config, paths = _load_config(ctx)
+    seed_info = set_global_seeds(config.project.seed)
+    LOG.info("Global seeds set to %s", seed_info.project_seed)
+    run_ctx = _create_run_context(paths.runs, "base", run_root)
+    model = _build_model(config.models.base)
+    retrieval_index, chunk_lookup = _prepare_retrieval(config)
+    try:
+        artifacts = run_evaluations(
+            config=config,
+            model=model,
+            seed=seed_info.project_seed,
+            retrieval_index=retrieval_index,
+            chunk_lookup=chunk_lookup,
+        )
+        figures = _persist_eval_outputs(
+            stage_dir=run_ctx.stage_dir,
+            artifacts=artifacts,
+            stage="base",
+        )
+        manifest = _build_manifest(
+            config=config,
+            stage="eval-base",
+            run_ctx=run_ctx,
+            model_config=config.models.base,
+            extra={
+                "artifacts_file": str((run_ctx.stage_dir / "artifacts.json").resolve()),
+                "figures": {k: str(v.resolve()) for k, v in figures.items()},
+            },
+        )
+        save_manifest(run_ctx.stage_dir / "run.json", manifest)
+        write_json(run_ctx.stage_dir / "artifacts.json", serialize_payload(artifacts))
+        typer.echo(f"[green]Base evaluation complete under {run_ctx.stage_dir}[/green]")
+    finally:
+        _close_model(model)
+
+
+@app.command("finetune")
+def finetune_command(
+    ctx: typer.Context,
+    output_subdir: str = typer.Option(
+        "tuned-checkpoint",
+        help="Sub-directory name under the run directory to store LoRA weights.",
+    ),
+    run_root: Optional[Path] = typer.Option(
+        None,
+        help="Existing run directory to reuse; defaults to a new timestamped run.",
+    ),
+) -> None:
+    """Fine-tune the base model with LoRA on the niche dataset."""
+    config, paths = _load_config(ctx)
+    seed_info = set_global_seeds(config.project.seed)
+    run_ctx = _create_run_context(paths.runs, "finetune", run_root)
+
+    niche_samples = load_niche_dataset(config.eval.niche.dataset)
+    validate_niche_samples(niche_samples)
+    chunk_lookup = _chunk_lookup(config)
+
+    tokenizer = _prepare_tokenizer(config.models.base.model_id)
+    train_dataset, eval_dataset = prepare_lora_datasets(
+        samples=niche_samples,
+        tokenizer=tokenizer,
+        max_length=config.eval.decode_params.max_new_tokens * 2 + 256,
+        val_split=config.tuning.val_split,
+        seed=seed_info.project_seed,
+        context_lookup=chunk_lookup,
+    )
+    output_dir = run_ctx.stage_dir / output_subdir
+    result, tokenizer = train_lora(
+        base_model_id=config.models.base.model_id,
+        output_dir=output_dir,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
+        config=config.tuning,
+    )
+    manifest = _build_manifest(
+        config=config,
+        stage="finetune",
+        run_ctx=run_ctx,
+        model_config=config.models.base,
+        extra={
+            "checkpoint_dir": str(result.checkpoint_dir.resolve()),
+            "best_val_loss": result.best_val_loss,
+            "final_train_loss": result.final_train_loss,
+        },
+    )
+    save_manifest(run_ctx.stage_dir / "run.json", manifest)
+    typer.echo(f"[green]LoRA checkpoint saved to {output_dir}[/green]")
+
+
+@app.command("eval-tuned")
+def eval_tuned(
+    ctx: typer.Context,
+    run_root: Optional[Path] = typer.Option(
+        None,
+        help="Existing run directory to reuse; defaults to a new timestamped run.",
+    ),
+) -> None:
+    """Evaluate the tuned model."""
+    config, paths = _load_config(ctx)
+    seed_info = set_global_seeds(config.project.seed)
+    run_ctx = _create_run_context(paths.runs, "tuned", run_root)
+    model = _build_model(config.models.tuned)
+    retrieval_index, chunk_lookup = _prepare_retrieval(config)
+    try:
+        artifacts = run_evaluations(
+            config=config,
+            model=model,
+            seed=seed_info.project_seed,
+            retrieval_index=retrieval_index,
+            chunk_lookup=chunk_lookup,
+        )
+        figures = _persist_eval_outputs(
+            stage_dir=run_ctx.stage_dir,
+            artifacts=artifacts,
+            stage="tuned",
+        )
+        manifest = _build_manifest(
+            config=config,
+            stage="eval-tuned",
+            run_ctx=run_ctx,
+            model_config=config.models.tuned,
+            extra={
+                "artifacts_file": str((run_ctx.stage_dir / "artifacts.json").resolve()),
+                "figures": {k: str(v.resolve()) for k, v in figures.items()},
+            },
+        )
+        save_manifest(run_ctx.stage_dir / "run.json", manifest)
+        write_json(run_ctx.stage_dir / "artifacts.json", serialize_payload(artifacts))
+        typer.echo(f"[green]Tuned evaluation complete under {run_ctx.stage_dir}[/green]")
+    finally:
+        _close_model(model)
+
+
+@app.command("report")
+def report_command(
+    ctx: typer.Context,
+    outputs: Sequence[str] = typer.Option(
+        ["Base.pdf", "Finetuned.pdf"],
+        "--outputs",
+        help="Report outputs to generate.",
+    ),
+    compare_output: Optional[str] = typer.Option(
+        "Compare.pdf",
+        "--compare",
+        help="Optional comparison PDF filename.",
+    ),
+    run_dir: Optional[Path] = typer.Option(
+        None,
+        help="Run directory containing base and tuned subfolders.",
+    ),
+) -> None:
+    """Generate PDF reports."""
+    config, paths = _load_config(ctx)
+    run_root = run_dir or _latest_run_dir(paths.runs)
+    if run_root is None:
+        typer.echo("[red]No run directories found. Run evaluations first.[/red]")
+        raise typer.Exit(1)
+
+    base_artifacts = _load_stage_artifacts(run_root / "base")
+    tuned_artifacts = _load_stage_artifacts(run_root / "tuned")
+
+    base_figures = {
+        "general": run_root / "base" / "plots" / "general_accuracy.png",
+        "spaceqa": run_root / "base" / "plots" / "spaceqa_metrics.png",
+    }
+    tuned_figures = {
+        "general": run_root / "tuned" / "plots" / "general_accuracy.png",
+        "spaceqa": run_root / "tuned" / "plots" / "spaceqa_metrics.png",
+    }
+
+    system_info = _system_info()
+
+    for output in outputs:
+        target = run_root / output
+        stage = "Base" if "base" in output.lower() else "Finetuned"
+        artifacts = base_artifacts if stage == "Base" else tuned_artifacts
+        figure_paths = base_figures if stage == "Base" else tuned_figures
+        build_eval_report(
+            output_path=target,
+            title=f"{stage} Evaluation Report",
+            run_info=system_info,
+            artifacts=artifacts,
+            figure_paths=figure_paths,
+            example_count=config.report.include_examples,
+        )
+        typer.echo(f"[green]Report written to {target}[/green]")
+
+    if compare_output:
+        comparison = compare_runs(base_artifacts, tuned_artifacts, seed=config.project.seed)
+        comparison_plot = run_root / "compare_deltas.png"
+        plot_comparison_deltas(
+            list(comparison.general.values()) + list(comparison.niche.values()),
+            comparison_plot,
+        )
+        build_comparison_report(
+            output_path=run_root / compare_output,
+            title="Base vs Tuned Comparison",
+            run_info=system_info,
+            comparison=comparison,
+            figure_path=comparison_plot,
+        )
+        typer.echo(f"[green]Comparison report written to {run_root / compare_output}[/green]")
+
+
+@app.command("all")
+def run_all(ctx: typer.Context) -> None:
+    """Run the full pipeline: configure -> eval-base -> finetune -> eval-tuned -> report."""
+    config, paths = _load_config(ctx)
+    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_root = paths.runs / timestamp
+    run_root.mkdir(parents=True, exist_ok=True)
+
+    eval_base(ctx, run_root=run_root)
+    finetune_command(ctx, run_root=run_root)
+    eval_tuned(ctx, run_root=run_root)
+    report_command(ctx, run_dir=run_root)
+
+
+# ---------------------------------------------------------------------------
+# Helper utilities
+# ---------------------------------------------------------------------------
+
+
+class RunContext:
+    """Context for a stage run."""
+
+    def __init__(self, root: Path, stage_dir: Path, timestamp: str) -> None:
+        self.root = root
+        self.stage_dir = stage_dir
+        self.timestamp = timestamp
+
+
+def _load_config(ctx: typer.Context) -> tuple[AbxConfig, Paths]:
+    config_path: Path = ctx.obj["config_path"]
+    config = load_config(config_path, DEFAULTS_FILE)
+    paths = config.resolved_paths(Path.cwd())
+    paths.runs.mkdir(parents=True, exist_ok=True)
+    return config, paths
+
+
+def _build_model(config: BaseModelConfig) -> ModelInterface:
+    if config.kind == "vllm":
+        return VLLMAdapter(
+            base_url=str(config.vllm_base_url),
+            model_id=config.model_id or "",
+            timeout=config.request_timeout,
+            max_batch_size=config.max_batch_size,
+        )
+    if config.kind == "hf_local":
+        return HFLocalAdapter(
+            checkpoint_path=str(config.checkpoint_path),
+            tokenizer_id=config.tokenizer_id or config.model_id,
+        )
+    raise typer.BadParameter(f"Unsupported model backend: {config.kind}")
+
+
+def _close_model(model: ModelInterface) -> None:
+    close = getattr(model, "close", None)
+    if callable(close):
+        close()
+
+
+def _prepare_retrieval(config: AbxConfig):
+    chunk_meta = load_chunk_metadata(config.corpus.chunks_dir)
+    chunk_lookup = {chunk.chunk_id: chunk.text for chunk in chunk_meta}
+    if config.retrieval.enabled and chunk_meta:
+        from abx.retrieval.embed import build_index
+
+        index = build_index(chunk_meta)
+    else:
+        index = None
+    return index, chunk_lookup
+
+
+def _chunk_lookup(config: AbxConfig) -> Dict[str, str]:
+    chunk_meta = load_chunk_metadata(config.corpus.chunks_dir)
+    return {chunk.chunk_id: chunk.text for chunk in chunk_meta}
+
+
+def _persist_eval_outputs(stage_dir: Path, artifacts: EvalRunArtifacts, stage: str):
+    metrics_dir = stage_dir / "metrics"
+    samples_dir = stage_dir / "samples"
+    plots_dir = stage_dir / "plots"
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+    samples_dir.mkdir(parents=True, exist_ok=True)
+    plots_dir.mkdir(parents=True, exist_ok=True)
+
+    write_json(
+        metrics_dir / "general.json",
+        [asdict(metric) for metric in artifacts.general.task_metrics],
+    )
+    write_csv(
+        samples_dir / "general_samples.csv",
+        [
+            {
+                "id": sample.id,
+                "task": sample.task,
+                "correct": sample.correct,
+                "gold_index": sample.gold_index,
+                "predicted_index": sample.predicted_index,
+                "latency": sample.latency,
+                "prompt_tokens": sample.usage.prompt_tokens,
+                "completion_tokens": sample.usage.completion_tokens,
+                "prediction_text": sample.prediction_text,
+            }
+            for sample in artifacts.general.samples
+        ],
+    )
+    write_json(metrics_dir / "spaceqa.json", asdict(artifacts.niche.metrics))
+    write_jsonl(
+        samples_dir / "spaceqa_samples.jsonl",
+        [
+            {
+                "id": sample.id,
+                "question": sample.question,
+                "reference": sample.reference,
+                "prediction": sample.prediction,
+                "em": sample.em,
+                "f1": sample.f1,
+                "latency": sample.latency,
+                "usage": asdict(sample.usage),
+                "retrieval_chunks": sample.retrieval_chunks,
+            }
+            for sample in artifacts.niche.samples
+        ],
+    )
+
+    general_plot = plots_dir / "general_accuracy.png"
+    spaceqa_plot = plots_dir / "spaceqa_metrics.png"
+    plot_general_accuracy(artifacts.general.task_metrics, general_plot)
+    plot_spaceqa_metrics(artifacts.niche.metrics, spaceqa_plot)
+    return {"general": general_plot, "spaceqa": spaceqa_plot}
+
+
+def _build_manifest(
+    config: AbxConfig,
+    stage: str,
+    run_ctx: RunContext,
+    model_config: BaseModelConfig,
+    extra: Dict[str, object] | None = None,
+) -> Dict[str, object]:
+    manifest = {
+        "project": config.project.model_dump(),
+        "stage": stage,
+        "timestamp": datetime.now().isoformat(),
+        "run_root": str(run_ctx.root.resolve()),
+        "stage_dir": str(run_ctx.stage_dir.resolve()),
+        "model": model_config.model_dump(mode="json"),
+        "system": _system_info(),
+    }
+    if extra:
+        manifest.update(extra)
+    return manifest
+
+
+def _create_run_context(
+    runs_dir: Path,
+    stage: str,
+    run_root: Optional[Path] = None,
+) -> RunContext:
+    if run_root is None:
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        root = runs_dir / timestamp
+    else:
+        root = run_root
+        timestamp = root.name
+    stage_dir = root / stage
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    return RunContext(root=root, stage_dir=stage_dir, timestamp=timestamp)
+
+
+def _load_stage_artifacts(stage_dir: Path) -> EvalRunArtifacts:
+    artifacts_path = stage_dir / "artifacts.json"
+    if not artifacts_path.exists():
+        raise FileNotFoundError(f"Missing artifacts file at {artifacts_path}")
+    with artifacts_path.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    return EvalRunArtifacts.from_dict(payload)
+
+
+def _latest_run_dir(runs_dir: Path) -> Optional[Path]:
+    if not runs_dir.exists():
+        return None
+    candidates = sorted(
+        [p for p in runs_dir.iterdir() if p.is_dir()],
+        key=lambda p: p.name,
+    )
+    return candidates[-1] if candidates else None
+
+
+def _system_info() -> Dict[str, str]:
+    info = {
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+    }
+    try:
+        import torch
+
+        info["torch"] = torch.__version__
+        info["mps_available"] = str(torch.backends.mps.is_available())
+    except Exception:
+        info["torch"] = "unknown"
+    return info
+
+
+def _prepare_tokenizer(model_id: str):
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(model_id, use_fast=True)
+    if tok.pad_token is None:
+        tok.add_special_tokens({"pad_token": tok.eos_token})
+    tok.padding_side = "left"
+    return tok
+
+
+if __name__ == "__main__":
+    app()

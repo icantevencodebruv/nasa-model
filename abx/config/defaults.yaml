@@ -1,0 +1,61 @@
+project:
+  name: spaceqa_artemis_ab
+  seed: 42
+  runs_dir: runs
+
+models:
+  base:
+    kind: vllm
+    vllm_base_url: http://localhost:8000/v1
+    model_id: Qwen/Qwen2.5-1.5B-Instruct
+  tuned:
+    kind: vllm
+    vllm_base_url: http://localhost:8000/v1
+    model_id: Qwen/Qwen2.5-1.5B-Instruct
+
+corpus:
+  pdf_dir: ./corpus/pdf
+  chunks_dir: ./corpus/chunks
+  chunk_size: 1200
+  chunk_overlap: 200
+
+retrieval:
+  enabled: true
+  index_dir: ./corpus/index
+  top_k: 3
+  batch_size: 32
+
+eval:
+  general_tasks:
+    - arc_easy_100
+    - hellaswag_100
+    - mmlu_100
+    - truthfulqa_mc_100
+  niche:
+    name: spaceqa-artemis
+    dataset: ./data/spaceqa_artemis.jsonl
+    task_type: qa
+    max_samples: 250
+  decode_params:
+    temperature: 0.1
+    top_p: 0.9
+    max_new_tokens: 64
+
+tuning:
+  method: lora
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  lr: 0.0002
+  epochs: 2
+  microbatch_size: 1
+  grad_accum_steps: 16
+  val_split: 0.05
+  early_stop_patience: 2
+
+report:
+  outputs:
+    - Base.pdf
+    - Finetuned.pdf
+  compare_output: Compare.pdf
+  include_examples: 5

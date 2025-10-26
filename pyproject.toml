@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "spaceqa-artemis-abx"
+version = "0.1.0"
+description = "A/B evaluation and LoRA fine-tuning suite for NASA Artemis SpaceQA using local Qwen models via vLLM."
+authors = ["NASA SpaceQA Team <spaceqa@example.com>"]
+license = "Apache-2.0"
+readme = "README.md"
+packages = [{ include = "abx" }, { include = "cli" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+typer = "^0.12.3"
+rich = "13.9.4"
+pydantic = "^2.7.0"
+pydantic-settings = "2.11.0"
+pyyaml = "^6.0.1"
+httpx = "0.27.2"
+datasets = "2.21.0"
+numpy = "1.26.4"
+pandas = "^2.2.2"
+scipy = "^1.13.1"
+matplotlib = "3.10.7"
+reportlab = "4.4.4"
+torch = "2.8.0"
+torchvision = "0.23.0"
+torchaudio = "2.8.0"
+fsspec = "2024.6.1"
+einops = "0.8.1"
+tiktoken = "0.12.0"
+transformers = "4.57.1"
+peft = "^0.10.0"
+accelerate = "0.29.3"
+evaluate = "0.4.6"
+faiss-cpu = "1.11.0"
+tqdm = "^4.66.2"
+scikit-learn = "1.7.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "8.4.2"
+pytest-mock = "3.15.1"
+
+[tool.poetry.scripts]
+abx = "cli.main:app"
+
+[build-system]
+requires = ["poetry-core>=1.8.1"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
