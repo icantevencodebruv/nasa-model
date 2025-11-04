@@ -1,0 +1,6 @@
+--model Qwen/Qwen2.5-1.5B-Instruct
+--host 0.0.0.0
+--port 8000
+--dtype auto
+--max-model-len 2048
+--trust-remote-code

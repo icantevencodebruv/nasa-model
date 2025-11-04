@@ -49,7 +49,7 @@ class ChunkMetadata:
 GENERAL_TASK_LOADERS = {
     "arc_easy_100": ("ai2_arc", "ARC-Easy"),
     "hellaswag_100": ("hellaswag", None),
-    "mmlu_100": ("hendrycks_test", None),
+    "mmlu_100": ("lukaemon/mmlu", "all"),
     "truthfulqa_mc_100": ("truthful_qa", "multiple_choice"),
 }
 
@@ -77,9 +77,9 @@ def load_general_samples(task: str, max_samples: int, seed: int) -> List[General
 def _load_dataset_slice(name: str, subset: str | None) -> DatasetDict:
     """Load dataset and ensure train split available."""
     if subset:
-        ds = load_dataset(name, subset)
+        ds = load_dataset(name, subset, trust_remote_code=True)
     else:
-        ds = load_dataset(name)
+        ds = load_dataset(name, trust_remote_code=True)
     return ds
 
 
@@ -93,10 +93,22 @@ def _convert_arc(ds: DatasetDict, max_samples: int, seed: int) -> List[GeneralSa
     split = ds["validation"] if "validation" in ds else ds["train"]
     sampled = _sample_split(split, max_samples, seed)
     records: List[GeneralSample] = []
-    mapping = {"A": 0, "B": 1, "C": 2, "D": 3}
     for row in sampled:
+        labels = row["choices"]["label"]
+        mapping = {}
+        for idx, label in enumerate(labels):
+            normalized = label.strip()
+            mapping[normalized] = idx
+            mapping[normalized.upper()] = idx
+            mapping[normalized.lower()] = idx
+        answer_key = row["answerKey"].strip()
+        if answer_key not in mapping and answer_key.isdigit():
+            mapping[answer_key] = int(answer_key) - 1
+        if answer_key not in mapping:
+            raise KeyError(
+                f"Answer key '{answer_key}' not found in choices {labels} for sample {row.get('id')}"
+            )
         choices = row["choices"]["text"]
-        answer_key = row["answerKey"]
         records.append(
             GeneralSample(
                 id=str(row.get("id", row.get("question"))),
@@ -193,8 +205,9 @@ def load_niche_dataset(path: Path) -> List[NicheSample]:
     return records
 
 
-def load_chunk_metadata(path: Path) -> List[ChunkMetadata]:
+def load_chunk_metadata(path: Path | str) -> List[ChunkMetadata]:
     """Load chunk metadata from JSONL or JSON files."""
+    path = Path(path)
     if not path.exists():
         return []
     records: List[ChunkMetadata] = []

@@ -1,0 +1,18 @@
+{
+  "task_name": "nasa_eval_v0",
+  "task_type": "nli",
+  "labels": [
+    "entails",
+    "contradicts",
+    "unknown"
+  ],
+  "fields": {
+    "document_id": "string",
+    "document_span": "string",
+    "query": "string",
+    "response": "string",
+    "label": "string",
+    "rationale": "string"
+  },
+  "notes": "Examples derive from NASA PDF materials; rationale captures short justification for each label."
+}
