@@ -1,0 +1,122 @@
+[
+  {
+    "page": 1,
+    "native_chars": 455,
+    "ocr_chars": 455,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 169,
+    "ocr_chars": 169,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 1773,
+    "ocr_chars": 1773,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 1494,
+    "ocr_chars": 1494,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 806,
+    "ocr_chars": 806,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 1324,
+    "ocr_chars": 1324,
+    "decision": "native"
+  },
+  {
+    "page": 7,
+    "native_chars": 894,
+    "ocr_chars": 894,
+    "decision": "native"
+  },
+  {
+    "page": 8,
+    "native_chars": 818,
+    "ocr_chars": 818,
+    "decision": "native"
+  },
+  {
+    "page": 9,
+    "native_chars": 1207,
+    "ocr_chars": 1207,
+    "decision": "native"
+  },
+  {
+    "page": 10,
+    "native_chars": 383,
+    "ocr_chars": 383,
+    "decision": "native"
+  },
+  {
+    "page": 11,
+    "native_chars": 1329,
+    "ocr_chars": 1329,
+    "decision": "native"
+  },
+  {
+    "page": 12,
+    "native_chars": 1272,
+    "ocr_chars": 1272,
+    "decision": "native"
+  },
+  {
+    "page": 13,
+    "native_chars": 846,
+    "ocr_chars": 846,
+    "decision": "native"
+  },
+  {
+    "page": 14,
+    "native_chars": 685,
+    "ocr_chars": 685,
+    "decision": "native"
+  },
+  {
+    "page": 15,
+    "native_chars": 911,
+    "ocr_chars": 911,
+    "decision": "native"
+  },
+  {
+    "page": 16,
+    "native_chars": 367,
+    "ocr_chars": 367,
+    "decision": "native"
+  },
+  {
+    "page": 17,
+    "native_chars": 270,
+    "ocr_chars": 270,
+    "decision": "native"
+  },
+  {
+    "page": 18,
+    "native_chars": 1315,
+    "ocr_chars": 1315,
+    "decision": "native"
+  },
+  {
+    "page": 19,
+    "native_chars": 357,
+    "ocr_chars": 357,
+    "decision": "native"
+  },
+  {
+    "page": 20,
+    "native_chars": 1013,
+    "ocr_chars": 1013,
+    "decision": "native"
+  }
+]

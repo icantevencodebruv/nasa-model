@@ -1,0 +1,44 @@
+[
+  {
+    "page": 1,
+    "native_chars": 188,
+    "ocr_chars": 188,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 402,
+    "ocr_chars": 402,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 512,
+    "ocr_chars": 512,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 27,
+    "ocr_chars": 27,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 101,
+    "ocr_chars": 101,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 151,
+    "ocr_chars": 151,
+    "decision": "native"
+  },
+  {
+    "page": 7,
+    "native_chars": 12,
+    "ocr_chars": 12,
+    "decision": "ocr_page"
+  }
+]

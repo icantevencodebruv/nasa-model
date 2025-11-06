@@ -1,0 +1,38 @@
+[
+  {
+    "page": 1,
+    "native_chars": 5212,
+    "ocr_chars": 5212,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 2732,
+    "ocr_chars": 2732,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 3145,
+    "ocr_chars": 3145,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 2604,
+    "ocr_chars": 2604,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 1221,
+    "ocr_chars": 1221,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 0,
+    "ocr_chars": 0,
+    "decision": "ocr_page"
+  }
+]

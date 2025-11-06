@@ -1,0 +1,128 @@
+[
+  {
+    "page": 1,
+    "native_chars": 736,
+    "ocr_chars": 736,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 424,
+    "ocr_chars": 424,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 828,
+    "ocr_chars": 828,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 1217,
+    "ocr_chars": 1217,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 898,
+    "ocr_chars": 898,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 893,
+    "ocr_chars": 893,
+    "decision": "native"
+  },
+  {
+    "page": 7,
+    "native_chars": 526,
+    "ocr_chars": 526,
+    "decision": "native"
+  },
+  {
+    "page": 8,
+    "native_chars": 956,
+    "ocr_chars": 956,
+    "decision": "native"
+  },
+  {
+    "page": 9,
+    "native_chars": 1020,
+    "ocr_chars": 1020,
+    "decision": "native"
+  },
+  {
+    "page": 10,
+    "native_chars": 890,
+    "ocr_chars": 890,
+    "decision": "native"
+  },
+  {
+    "page": 11,
+    "native_chars": 905,
+    "ocr_chars": 905,
+    "decision": "native"
+  },
+  {
+    "page": 12,
+    "native_chars": 1083,
+    "ocr_chars": 1083,
+    "decision": "native"
+  },
+  {
+    "page": 13,
+    "native_chars": 827,
+    "ocr_chars": 827,
+    "decision": "native"
+  },
+  {
+    "page": 14,
+    "native_chars": 1031,
+    "ocr_chars": 1031,
+    "decision": "native"
+  },
+  {
+    "page": 15,
+    "native_chars": 1049,
+    "ocr_chars": 1049,
+    "decision": "native"
+  },
+  {
+    "page": 16,
+    "native_chars": 1839,
+    "ocr_chars": 1839,
+    "decision": "native"
+  },
+  {
+    "page": 17,
+    "native_chars": 986,
+    "ocr_chars": 986,
+    "decision": "native"
+  },
+  {
+    "page": 18,
+    "native_chars": 792,
+    "ocr_chars": 792,
+    "decision": "native"
+  },
+  {
+    "page": 19,
+    "native_chars": 38,
+    "ocr_chars": 38,
+    "decision": "native"
+  },
+  {
+    "page": 20,
+    "native_chars": 3171,
+    "ocr_chars": 3171,
+    "decision": "native"
+  },
+  {
+    "page": 21,
+    "native_chars": 1452,
+    "ocr_chars": 1452,
+    "decision": "native"
+  }
+]

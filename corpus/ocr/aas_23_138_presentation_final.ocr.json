@@ -1,0 +1,152 @@
+[
+  {
+    "page": 1,
+    "native_chars": 421,
+    "ocr_chars": 421,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 530,
+    "ocr_chars": 530,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 507,
+    "ocr_chars": 507,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 628,
+    "ocr_chars": 628,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 218,
+    "ocr_chars": 218,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 399,
+    "ocr_chars": 399,
+    "decision": "native"
+  },
+  {
+    "page": 7,
+    "native_chars": 704,
+    "ocr_chars": 704,
+    "decision": "native"
+  },
+  {
+    "page": 8,
+    "native_chars": 475,
+    "ocr_chars": 475,
+    "decision": "native"
+  },
+  {
+    "page": 9,
+    "native_chars": 125,
+    "ocr_chars": 125,
+    "decision": "native"
+  },
+  {
+    "page": 10,
+    "native_chars": 846,
+    "ocr_chars": 846,
+    "decision": "native"
+  },
+  {
+    "page": 11,
+    "native_chars": 1141,
+    "ocr_chars": 1141,
+    "decision": "native"
+  },
+  {
+    "page": 12,
+    "native_chars": 440,
+    "ocr_chars": 440,
+    "decision": "native"
+  },
+  {
+    "page": 13,
+    "native_chars": 21,
+    "ocr_chars": 21,
+    "decision": "native"
+  },
+  {
+    "page": 14,
+    "native_chars": 299,
+    "ocr_chars": 299,
+    "decision": "native"
+  },
+  {
+    "page": 15,
+    "native_chars": 542,
+    "ocr_chars": 542,
+    "decision": "native"
+  },
+  {
+    "page": 16,
+    "native_chars": 643,
+    "ocr_chars": 643,
+    "decision": "native"
+  },
+  {
+    "page": 17,
+    "native_chars": 540,
+    "ocr_chars": 540,
+    "decision": "native"
+  },
+  {
+    "page": 18,
+    "native_chars": 876,
+    "ocr_chars": 876,
+    "decision": "native"
+  },
+  {
+    "page": 19,
+    "native_chars": 553,
+    "ocr_chars": 553,
+    "decision": "native"
+  },
+  {
+    "page": 20,
+    "native_chars": 0,
+    "ocr_chars": 0,
+    "decision": "ocr_page"
+  },
+  {
+    "page": 21,
+    "native_chars": 513,
+    "ocr_chars": 513,
+    "decision": "native"
+  },
+  {
+    "page": 22,
+    "native_chars": 538,
+    "ocr_chars": 538,
+    "decision": "native"
+  },
+  {
+    "page": 23,
+    "native_chars": 376,
+    "ocr_chars": 376,
+    "decision": "native"
+  },
+  {
+    "page": 24,
+    "native_chars": 205,
+    "ocr_chars": 205,
+    "decision": "native"
+  },
+  {
+    "page": 25,
+    "native_chars": 186,
+    "ocr_chars": 186,
+    "decision": "native"
+  }
+]

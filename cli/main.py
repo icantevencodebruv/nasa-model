@@ -229,8 +229,6 @@ def pdf_ocr_command(
 @pdf_app.command("extract")
 def pdf_extract_command(
     ctx: typer.Context,
-    native: bool = typer.Option(True, "--native", "--skip-native", help="Extract native channel."),
-    ocr: bool = typer.Option(True, "--ocr", "--skip-ocr", help="Extract OCR channel."),
     subset: Optional[int] = typer.Option(
         None,
         "--subset",
@@ -238,15 +236,10 @@ def pdf_extract_command(
     ),
 ) -> None:
     """Extract native and/or OCR channels into structured JSONL."""
-    if not native and not ocr:
-        typer.echo("[yellow]Nothing to do; specify at least one channel.[/yellow]")
-        raise typer.Exit()
     pipeline_config = _load_pipeline_config(ctx)
     try:
-        if native:
-            extract_native_channel(pipeline_config, subset=subset)
-        if ocr:
-            extract_ocr_channel(pipeline_config, subset=subset)
+        extract_native_channel(pipeline_config, subset=subset)
+        extract_ocr_channel(pipeline_config, subset=subset)
     except PipelineStageError as err:
         typer.echo(f"[red]PDF extraction failed:[/red] {err}")
         raise typer.Exit(code=1)

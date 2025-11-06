@@ -1,0 +1,26 @@
+[
+  {
+    "page": 1,
+    "native_chars": 885,
+    "ocr_chars": 885,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 127,
+    "ocr_chars": 127,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 914,
+    "ocr_chars": 914,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 1437,
+    "ocr_chars": 1437,
+    "decision": "native"
+  }
+]

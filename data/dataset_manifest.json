@@ -1,0 +1,67 @@
+{
+  "schema": "sft_qa",
+  "train": {
+    "count": 2213,
+    "sha1": "0a00c721b1af3a6c2fdc85b7b2ed9a7828a31b6a"
+  },
+  "val": {
+    "count": 127,
+    "sha1": "35da96452511b66130cd7e703cf6d20b22f7e288"
+  },
+  "doc_split": {
+    "train": [
+      "19910008828",
+      "19920009588",
+      "19920009589",
+      "19920009591",
+      "19920009593",
+      "19920009594",
+      "19920009597",
+      "19920009598",
+      "20140016869",
+      "20150010977",
+      "20150018047",
+      "20160001443",
+      "20190000011",
+      "20190030294",
+      "2023_nsrec_poster",
+      "2024_aas_mccgei",
+      "aas20649_artemis1_trajectory_design_optimization",
+      "aas_23_138",
+      "aas_23_138_presentation_final",
+      "aas_24_174_orion_artemis_i_entry_performance",
+      "agrawal_abbott_presentation",
+      "artemis1_history_rev_1",
+      "artemis_and_ethics_lessons_learned",
+      "artemis_gateway_for_town_hall_v7",
+      "artemis_i_reference_guide_inter",
+      "artemis_plan_20200921",
+      "artemis_presentation",
+      "ascend_presentation",
+      "ccmpp_2023_gateway_ind_env_presentation_strives",
+      "cohenartemispresentation",
+      "combined_mission_fact_sheets_finalv2_05302026_1207pm",
+      "esdmd_fact_sheet",
+      "eva_ops_101_for_artemis_3_external_teams",
+      "final_aas_aiaa_sfm_final_zoloty",
+      "fs_2014_08_004_jsc_orion_quickfacts_web",
+      "gateway_program_status_and_overview_22corrected",
+      "gateway_sepforecasting_esww2023_whitman_sm",
+      "hagerty_2022",
+      "iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240",
+      "iac_2022_manuscript_gateway_utilization_capabilities_and_status",
+      "iac_2023_gateway_m_anderson_rev_a",
+      "ieee_gateway_overview_final_100223",
+      "nsrec2023_final",
+      "orion_asymmetry_revisited_09",
+      "orion_at_ames"
+    ],
+    "val": [
+      "orion_factsheet",
+      "orion_lhch_summary_larson_lininger_47amsv2",
+      "orion_overview_fs_330121",
+      "orion_recovery",
+      "users_guide"
+    ]
+  }
+}

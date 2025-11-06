@@ -1,0 +1,62 @@
+[
+  {
+    "page": 1,
+    "native_chars": 2846,
+    "ocr_chars": 2846,
+    "decision": "native"
+  },
+  {
+    "page": 2,
+    "native_chars": 2607,
+    "ocr_chars": 2607,
+    "decision": "native"
+  },
+  {
+    "page": 3,
+    "native_chars": 3537,
+    "ocr_chars": 3537,
+    "decision": "native"
+  },
+  {
+    "page": 4,
+    "native_chars": 2697,
+    "ocr_chars": 2697,
+    "decision": "native"
+  },
+  {
+    "page": 5,
+    "native_chars": 4005,
+    "ocr_chars": 4005,
+    "decision": "native"
+  },
+  {
+    "page": 6,
+    "native_chars": 3638,
+    "ocr_chars": 3638,
+    "decision": "native"
+  },
+  {
+    "page": 7,
+    "native_chars": 2425,
+    "ocr_chars": 2425,
+    "decision": "native"
+  },
+  {
+    "page": 8,
+    "native_chars": 1657,
+    "ocr_chars": 1657,
+    "decision": "native"
+  },
+  {
+    "page": 9,
+    "native_chars": 1773,
+    "ocr_chars": 1773,
+    "decision": "native"
+  },
+  {
+    "page": 10,
+    "native_chars": 501,
+    "ocr_chars": 501,
+    "decision": "native"
+  }
+]

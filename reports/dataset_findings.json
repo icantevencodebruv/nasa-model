@@ -1,0 +1,18 @@
+{
+  "coverage": [],
+  "cleanliness": [],
+  "caption_integrity": {
+    "failures": [],
+    "coverage_ratio": 1.0,
+    "threshold": 1.0
+  },
+  "token_fit": {
+    "p50": 277,
+    "p95": 459,
+    "p99": 602,
+    "max": 1043,
+    "max_seq_len": 2048
+  },
+  "splits_disjoint": true,
+  "determinism": true
+}
