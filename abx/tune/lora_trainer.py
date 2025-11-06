@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Tuple
@@ -46,15 +47,31 @@ def train_lora(
     """Run LoRA fine-tuning loop and persist adapter weights."""
     device = ensure_mps_available()
     tokenizer = _prepare_tokenizer(base_model_id)
-    dtype = torch.float16 if device.type != "cpu" else torch.float32
+    if device.type == "mps":
+        dtype = torch.float32
+    elif device.type == "cpu":
+        dtype = torch.float32
+    else:
+        dtype = torch.float16
     model = AutoModelForCausalLM.from_pretrained(base_model_id, torch_dtype=dtype)
     model.resize_token_embeddings(len(tokenizer))
+
+    default_target_modules = [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "up_proj",
+        "down_proj",
+        "gate_proj",
+    ]
+    target_modules = config.target_modules or default_target_modules
 
     lora_cfg = LoraConfig(
         r=config.rank,
         lora_alpha=config.alpha,
         lora_dropout=config.dropout,
-        target_modules=config.target_modules,
+        target_modules=target_modules,
         bias="none",
         task_type="CAUSAL_LM",
     )
@@ -89,9 +106,23 @@ def train_lora(
         for step, batch in enumerate(train_loader, start=1):
             batch = {k: v.to(device) for k, v in batch.items()}
             outputs = model(**batch)
+            if torch.isnan(outputs.loss):
+                LOG.warning("Encountered NaN loss at epoch %d step %d; skipping batch.", epoch + 1, step)
+                optimizer.zero_grad(set_to_none=True)
+                continue
             loss = outputs.loss / config.grad_accum_steps
+            loss_value = loss.item()
+            if math.isnan(loss_value) or math.isinf(loss_value):
+                LOG.warning(
+                    "Unstable loss value (%.4f) at epoch %d step %d; skipping batch.",
+                    loss_value,
+                    epoch + 1,
+                    step,
+                )
+                optimizer.zero_grad(set_to_none=True)
+                continue
             loss.backward()
-            running_loss += loss.item()
+            running_loss += loss_value
             step_count += 1
             if step % config.grad_accum_steps == 0:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
@@ -114,6 +145,12 @@ def train_lora(
                 break
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    if device.type == "mps":
+        model.to("cpu")
+        try:
+            torch.mps.empty_cache()
+        except AttributeError:  # pragma: no cover
+            pass
     model.save_pretrained(output_dir)
     tokenizer.save_pretrained(output_dir)
 

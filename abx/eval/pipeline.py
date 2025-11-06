@@ -27,6 +27,7 @@ def run_evaluations(
         tasks=config.eval.general_tasks,
         decode_params=config.eval.decode_params,
         seed=seed,
+        dataset_cfg=config.datasets,
     )
 
     niche_samples = load_niche_dataset(config.eval.niche.dataset)

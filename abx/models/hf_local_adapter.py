@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import Any, Dict, Sequence
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig as HFGenConfig
+from peft import PeftConfig, PeftModel
 
 from abx.models.interfaces import GenerationConfig, GenerationResult, ModelInterface
 from abx.utils.cost import TokenUsage
@@ -30,13 +32,26 @@ class HFLocalAdapter(ModelInterface):
         self.device = device or default_device()
         if dtype is None:
             dtype = torch.float16 if self.device.type != "cpu" else torch.float32
-        tokenizer_name = tokenizer_id or checkpoint_path
+        checkpoint_path = Path(checkpoint_path)
+        tokenizer_name = tokenizer_id or str(checkpoint_path)
         self.tokenizer = AutoTokenizer.from_pretrained(tokenizer_name, use_fast=True)
         self.tokenizer.padding_side = "left"
         self.tokenizer.add_special_tokens({"pad_token": self.tokenizer.eos_token})
-        self.model = AutoModelForCausalLM.from_pretrained(
-            checkpoint_path, torch_dtype=dtype, device_map=None
-        )
+        adapter_config_path = checkpoint_path / "adapter_config.json"
+        if adapter_config_path.exists():
+            adapter_cfg = PeftConfig.from_pretrained(str(checkpoint_path))
+            base_model_name = adapter_cfg.base_model_name_or_path
+            base_model = AutoModelForCausalLM.from_pretrained(
+                base_model_name,
+                torch_dtype=dtype,
+                device_map=None,
+            )
+            base_model.resize_token_embeddings(len(self.tokenizer))
+            self.model = PeftModel.from_pretrained(base_model, str(checkpoint_path))
+        else:
+            self.model = AutoModelForCausalLM.from_pretrained(
+                str(checkpoint_path), torch_dtype=dtype, device_map=None
+            )
         self.model.to(self.device)
         self.model.eval()
 

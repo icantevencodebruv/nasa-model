@@ -1,5 +1,8 @@
 #!/bin/sh
 set -euo pipefail
+if [ -d .venv ]; then
+  . .venv/bin/activate
+fi
 python - <<'PY'
 import yaml
 p="abx.yml"

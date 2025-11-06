@@ -144,6 +144,7 @@ class AbxConfig(BaseModel):
     eval: EvalConfig = Field(default_factory=EvalConfig)
     tuning: TuningConfig = Field(default_factory=TuningConfig)
     report: ReportConfig = Field(default_factory=ReportConfig)
+    datasets: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
 
     def resolved_paths(self, root: Path | None = None) -> Paths:
         base = root or Path.cwd()

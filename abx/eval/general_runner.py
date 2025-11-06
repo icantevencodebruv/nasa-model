@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from statistics import mean
-from typing import Dict, List, Sequence
+from typing import Dict, List, Mapping, Sequence
 
 from abx.config.schema import EvalDecodeParams
 from abx.eval.types import GeneralEvalResult, GeneralSampleResult, GeneralTaskMetrics
@@ -23,6 +23,7 @@ def evaluate_general_tasks(
     tasks: Sequence[str],
     decode_params: EvalDecodeParams,
     seed: int,
+    dataset_cfg: Mapping[str, Mapping[str, object]] | None = None,
 ) -> GeneralEvalResult:
     """Evaluate multiple-choice benchmarks."""
     generation_config = GenerationConfig(
@@ -35,7 +36,12 @@ def evaluate_general_tasks(
     task_metrics: List[GeneralTaskMetrics] = []
 
     for task in tasks:
-        samples = load_general_samples(task, max_samples=100, seed=seed)
+        samples = load_general_samples(
+            task,
+            max_samples=100,
+            seed=seed,
+            dataset_cfg=dataset_cfg,
+        )
         sample_results: List[GeneralSampleResult] = []
         for sample in samples:
             prompt = _format_multiple_choice_prompt(sample)

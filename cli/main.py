@@ -7,7 +7,7 @@ import platform
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Optional, Sequence
+from typing import Dict, List, Optional
 
 import typer
 from rich import print as rprint
@@ -120,9 +120,34 @@ def eval_base(
         None,
         help="Existing run directory to reuse. Defaults to creating a new timestamped run.",
     ),
+    mmlu_subjects: Optional[List[str]] = typer.Option(
+        None,
+        "--mmlu-subjects",
+        help="Comma-separated MMLU subjects; if omitted, load all subjects.",
+    ),
+    mmlu_subjects_extra: List[str] = typer.Argument([], hidden=True, metavar=""),
 ) -> None:
     """Run base model evaluations."""
     config, paths = _load_config(ctx)
+
+    def _parse_subjects(values: List[str]) -> List[str]:
+        parsed: List[str] = []
+        for value in values:
+            if not value:
+                continue
+            chunks = [chunk.strip() for chunk in value.split(",")]
+            parsed.extend(chunk for chunk in chunks if chunk)
+        return parsed
+
+    raw_subjects: List[str] = []
+    if mmlu_subjects:
+        raw_subjects.extend(mmlu_subjects)
+    if mmlu_subjects_extra:
+        raw_subjects.extend(mmlu_subjects_extra)
+
+    parsed_subjects = _parse_subjects(raw_subjects)
+    if parsed_subjects:
+        config.datasets.setdefault("mmlu", {})["subjects"] = parsed_subjects
     seed_info = set_global_seeds(config.project.seed)
     LOG.info("Global seeds set to %s", seed_info.project_seed)
     run_ctx = _create_run_context(paths.runs, "base", run_root)
@@ -258,7 +283,7 @@ def eval_tuned(
 @app.command("report")
 def report_command(
     ctx: typer.Context,
-    outputs: Sequence[str] = typer.Option(
+    outputs: list[str] = typer.Option(
         ["Base.pdf", "Finetuned.pdf"],
         "--outputs",
         help="Report outputs to generate.",
@@ -464,7 +489,7 @@ def _build_manifest(
     extra: Dict[str, object] | None = None,
 ) -> Dict[str, object]:
     manifest = {
-        "project": config.project.model_dump(),
+        "project": config.project.model_dump(mode="json"),
         "stage": stage,
         "timestamp": datetime.now().isoformat(),
         "run_root": str(run_ctx.root.resolve()),
