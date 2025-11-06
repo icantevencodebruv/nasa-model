@@ -45,5 +45,8 @@ sh scripts/doctor.sh
 
 ## Data & Model Notes
 - Models: defaults target `Qwen/Qwen2.5-1.5B-Instruct` served via vLLM. Ensure you respect the upstream model license when downloading and hosting.
-- NASA corpus: place Artemis/Gateway/Orion PDFs under `./corpus/pdf/`. Only use documentation that permits local processing.
-- The bundled `data/spaceqa_artemis.jsonl` is a tiny illustrative dataset stub; replace with a richer instruction set derived from NASA sources before production runs.
+- NASA corpus: drop raw Artemis / Gateway / Orion PDFs into `corpus/raw/` (ignored by git) and keep derived chunks outside version control; see `DATASETS.md` for the full layout.
+- Dataset generation: run `poetry run abx dataset build` to regenerate instruction data under `data/`. The repo only tracks a tiny illustrative chunk sample (`corpus/chunks/sample_metadata.jsonl`)—all real artifacts stay local.
+- Acceptance gates: the dataset CLI rejects pages with control characters, enforces contiguous page coverage, and records provenance (`doc_id`, page spans, checksum) for every chunk.
+- Offline workflow: export `HF_DATASETS_OFFLINE=1` (and point to your caches) before running the CLI to keep HuggingFace lookups fully local.
+- MPS stability: long LoRA runs on Apple Silicon can drop to reduced throughput; if that happens, restart the session or set `PYTORCH_ENABLE_MPS_FALLBACK=1` to let PyTorch spill back to CPU while the GPU context recovers.
