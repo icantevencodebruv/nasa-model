@@ -50,3 +50,6 @@ sh scripts/doctor.sh
 - Acceptance gates: the dataset CLI rejects pages with control characters, enforces contiguous page coverage, and records provenance (`doc_id`, page spans, checksum) for every chunk.
 - Offline workflow: export `HF_DATASETS_OFFLINE=1` (and point to your caches) before running the CLI to keep HuggingFace lookups fully local.
 - MPS stability: long LoRA runs on Apple Silicon can drop to reduced throughput; if that happens, restart the session or set `PYTORCH_ENABLE_MPS_FALLBACK=1` to let PyTorch spill back to CPU while the GPU context recovers.
+
+## Troubleshooting
+- Click dual flags (e.g. `--flag/--no-flag`) are reserved for boolean options. Provide integer, string, or enum values with a single long option such as `--mode auto` or `--dpi 400`.

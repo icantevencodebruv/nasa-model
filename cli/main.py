@@ -9,8 +9,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
+import click
 import typer
 from rich import print as rprint
+from typer.core import TyperOption
 
 from abx.config.schema import (
     AbxConfig,
@@ -30,6 +32,19 @@ from abx.io.sinks import save_manifest, serialize_payload, write_csv, write_json
 from abx.models.hf_local_adapter import HFLocalAdapter
 from abx.models.interfaces import ModelInterface
 from abx.models.vllm_adapter import VLLMAdapter
+from abx.pipeline import (
+    audit_dataset as pipeline_audit_dataset,
+    build_dataset as pipeline_build_dataset,
+    chunk_fused_corpus,
+    extract_native_channel,
+    extract_ocr_channel,
+    fuse_channels,
+    load_pipeline_config as load_dataset_pipeline_config,
+    ocr_sandwich_pdfs,
+    run_tiny_training,
+)
+from abx.pipeline.pdf_pipeline import PipelineError as PipelineStageError
+from abx.pipeline.docs import update_repo_docs
 from abx.report.figures import (
     plot_comparison_deltas,
     plot_general_accuracy,
@@ -49,6 +64,60 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 
+pdf_app = typer.Typer(name="pdf", help="Offline PDF preparation workflow.")
+dataset_app = typer.Typer(name="dataset", help="Dataset assembly and auditing CLI.")
+train_app = typer.Typer(name="train", help="Training utilities for deterministic sanity runs.")
+repo_app = typer.Typer(name="repo", help="Repository documentation helpers.")
+
+app.add_typer(pdf_app, name="pdf")
+app.add_typer(dataset_app, name="dataset")
+app.add_typer(train_app, name="train")
+app.add_typer(repo_app, name="repo")
+
+
+_ORIGINAL_TY_OPTION_MAKE_METAVAR = TyperOption.make_metavar
+_ORIGINAL_CLICK_MAKE_METAVAR = click.Parameter.make_metavar
+
+
+def _safe_make_metavar(self: TyperOption, ctx: click.Context | None = None) -> str:  # type: ignore[override]
+    if ctx is None:
+        if self.metavar is not None:
+            return self.metavar
+        candidate = getattr(self.type, "name", None)
+        if candidate:
+            metavar = candidate.upper()
+        elif self.name:
+            metavar = self.name.upper()
+        else:
+            metavar = ""
+        if self.nargs != 1:
+            metavar += "..."
+        return metavar
+    return _ORIGINAL_TY_OPTION_MAKE_METAVAR(self, ctx)
+
+
+TyperOption.make_metavar = _safe_make_metavar  # type: ignore[assignment]
+
+
+def _safe_click_make_metavar(self: click.Parameter, ctx: click.Context | None = None) -> str:  # type: ignore[override]
+    if ctx is None:
+        if self.metavar is not None:
+            return self.metavar
+        candidate = getattr(self.type, "name", None)
+        if candidate:
+            metavar = candidate.upper()
+        elif self.name:
+            metavar = self.name.upper()
+        else:
+            metavar = ""
+        if self.nargs != 1:
+            metavar += "..."
+        return metavar
+    return _ORIGINAL_CLICK_MAKE_METAVAR(self, ctx)
+
+
+click.Parameter.make_metavar = _safe_click_make_metavar  # type: ignore[assignment]
+
 
 LOG = get_logger(__name__)
 DEFAULT_CONFIG_PATH = Path("abx.yml")
@@ -63,6 +132,11 @@ def main(
         "--config",
         help="Path to configuration YAML.",
     ),
+    pipeline_config_path: Path = typer.Option(
+        None,
+        "--pipeline-config",
+        help="Path to datasets pipeline YAML (default: datasets.yaml).",
+    ),
 ) -> None:
     """Initialize logging and runtime checks."""
     configure_logging()
@@ -71,7 +145,13 @@ def main(
     except RuntimeError as err:
         typer.echo(f"[red]MPS check failed:[/red] {err}")
         raise typer.Exit(code=1) from err
-    ctx.obj = {"config_path": config_path}
+    ctx.ensure_object(dict)
+    ctx.obj.update(
+        {
+            "config_path": config_path,
+            "pipeline_config_path": pipeline_config_path or Path("datasets.yaml"),
+        }
+    )
 
 
 @app.command("configure")
@@ -111,6 +191,161 @@ def configure_command(
     config = AbxConfig.model_validate(base_config)
     save_yaml_config(config.dump_dict(), config_path)
     typer.echo(f"[green]Configuration written to {config_path}[/green]")
+
+
+@pdf_app.command("ocr")
+def pdf_ocr_command(
+    ctx: typer.Context,
+    mode: Optional[str] = typer.Option(
+        None,
+        "--mode",
+        help="OCR mode: auto|all|none (default: config value).",
+    ),
+    dpi: Optional[int] = typer.Option(None, "--dpi", help="DPI override (300 or 400)."),
+    lang: Optional[str] = typer.Option(None, "--lang", help="Tesseract language (e.g. eng)."),
+    subset: Optional[int] = typer.Option(
+        None,
+        "--subset",
+        help="Process only the first N PDFs (useful for smoke tests).",
+    ),
+) -> None:
+    """Create OCR sandwich PDFs and stats."""
+    allowed_modes = {"auto", "all", "none"}
+    if mode and mode not in allowed_modes:
+        raise typer.BadParameter(f"Invalid mode '{mode}'. Choose from {sorted(allowed_modes)}.")
+    if dpi and dpi not in {300, 400}:
+        raise typer.BadParameter("DPI must be 300 or 400.")
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        stats = ocr_sandwich_pdfs(pipeline_config, mode=mode, dpi=dpi, lang=lang, subset=subset)
+    except PipelineStageError as err:
+        typer.echo(f"[red]PDF OCR failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"[green]OCR complete[/green]: processed {len(stats)} PDFs → {pipeline_config.resolve_paths().ocr_pdf_dir}"
+    )
+
+
+@pdf_app.command("extract")
+def pdf_extract_command(
+    ctx: typer.Context,
+    native: bool = typer.Option(True, "--native", "--skip-native", help="Extract native channel."),
+    ocr: bool = typer.Option(True, "--ocr", "--skip-ocr", help="Extract OCR channel."),
+    subset: Optional[int] = typer.Option(
+        None,
+        "--subset",
+        help="Process only the first N PDFs (matches --subset from OCR).",
+    ),
+) -> None:
+    """Extract native and/or OCR channels into structured JSONL."""
+    if not native and not ocr:
+        typer.echo("[yellow]Nothing to do; specify at least one channel.[/yellow]")
+        raise typer.Exit()
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        if native:
+            extract_native_channel(pipeline_config, subset=subset)
+        if ocr:
+            extract_ocr_channel(pipeline_config, subset=subset)
+    except PipelineStageError as err:
+        typer.echo(f"[red]PDF extraction failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo("[green]Extraction complete[/green].")
+
+
+@pdf_app.command("fuse")
+def pdf_fuse_command(
+    ctx: typer.Context,
+    subset: Optional[int] = typer.Option(
+        None,
+        "--subset",
+        help="Process only the first N PDFs (mirrors earlier stages).",
+    ),
+) -> None:
+    """Fuse native and OCR channels per page."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        fuse_channels(pipeline_config, subset=subset)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Fusion failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo("[green]Fusion complete[/green].")
+
+
+@pdf_app.command("chunk")
+def pdf_chunk_command(
+    ctx: typer.Context,
+    subset: Optional[int] = typer.Option(
+        None,
+        "--subset",
+        help="Process only the first N PDFs when generating chunks.",
+    ),
+) -> None:
+    """Chunk fused blocks deterministically."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        rows = chunk_fused_corpus(pipeline_config, subset=subset)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Chunking failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"[green]Chunking complete[/green]: generated {len(rows)} chunks → {pipeline_config.resolve_paths().chunks_dir}"
+    )
+
+
+@dataset_app.command("build")
+def dataset_build_command(
+    ctx: typer.Context,
+    schema: Optional[str] = typer.Option(None, "--schema", help="Schema override: sft_qa|chat."),
+    split: Optional[str] = typer.Option(None, "--split", help="Doc-level split ratio (e.g. 90/10)."),
+) -> None:
+    """Build train/val datasets from chunk metadata."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        splits = pipeline_build_dataset(pipeline_config, schema_type=schema, split_spec=split)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Dataset build failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"[green]Dataset built[/green]: train={len(splits['train'].rows)} "
+        f"val={len(splits['val'].rows)} → {pipeline_config.resolve_paths().data_dir}"
+    )
+
+
+@dataset_app.command("audit")
+def dataset_audit_command(ctx: typer.Context) -> None:
+    """Run deterministic dataset gate checks."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        findings = pipeline_audit_dataset(pipeline_config)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Dataset audit failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo("[green]Dataset audit passed[/green].")
+    typer.echo(json.dumps(findings, indent=2))
+
+
+@train_app.command("tiny")
+def train_tiny_command(
+    ctx: typer.Context,
+    resume: bool = typer.Option(False, "--resume", help="Resume from latest checkpoint if available."),
+) -> None:
+    """Run the deterministic tiny training loop."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        run_tiny_training(pipeline_config, resume=resume)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Tiny training failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo("[green]Tiny training completed[/green].")
+
+
+@repo_app.command("docs")
+def repo_docs_command(ctx: typer.Context) -> None:
+    """Regenerate README.md and DATASETS.md."""
+    pipeline_config = _load_pipeline_config(ctx)
+    update_repo_docs(pipeline_config)
+    typer.echo("[green]Repository docs refreshed[/green].")
 
 
 @app.command("eval-base")
@@ -385,6 +620,11 @@ def _load_config(ctx: typer.Context) -> tuple[AbxConfig, Paths]:
     paths = config.resolved_paths(Path.cwd())
     paths.runs.mkdir(parents=True, exist_ok=True)
     return config, paths
+
+
+def _load_pipeline_config(ctx: typer.Context):
+    cfg_path: Path = ctx.obj["pipeline_config_path"]
+    return load_dataset_pipeline_config(cfg_path)
 
 
 def _build_model(config: BaseModelConfig) -> ModelInterface:
