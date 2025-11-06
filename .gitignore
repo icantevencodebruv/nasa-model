@@ -1,0 +1,47 @@
+# Raw & derived data
+corpus/**/*.pdf
+corpus/raw/**
+corpus/extracted/**
+corpus/chunks/**        # keep sample only
+data/**/*.jsonl         # keep sample only
+data/samples/**
+# Runs & checkpoints
+runs/**
+checkpoints/**
+logs/**
+# Caches
+.venv/**
+__pycache__/**
+*.pyc
+.mypy_cache/**
+.pytest_cache/**
+.ruff_cache/**
+hf_cache/**
+# Secrets
+.env
+*.env
+*.key
+*.pem
+# Local dbs
+*.sqlite
+*.db
+# OS/editor
+.DS_Store
+.idea/**
+.vscode/**
+
+# Additional corpus formats
+corpus/**/*.pptx
+corpus/**/*.docx
+
+# Additional dataset formats
+data/*.jsonl
+
+# Logs
+*.log
+
+# Allow tracked samples
+!corpus/chunks/
+!corpus/chunks/sample_metadata.jsonl
+corpus/chunks/metadata.json
+corpus/chunks/metadata.jsonl
