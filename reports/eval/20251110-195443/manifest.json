@@ -1,0 +1,227 @@
+{
+  "stage": "eval",
+  "timestamp_utc": "2025-11-10T20:05:01.957488+00:00",
+  "started_utc": "2025-11-10T19:54:43.254703+00:00",
+  "cli_argv": [
+    "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/.venv/bin/abx",
+    "eval",
+    "run",
+    "--eval-file",
+    "data/eval.jsonl",
+    "--pdf",
+    "--timeout-seconds",
+    "36000"
+  ],
+  "git_sha": "e38b27141b95f8dce045dc2f56204fba9643f443",
+  "eval_file": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/data/eval.jsonl",
+  "dataset": {
+    "eval": {
+      "path": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/data/eval.jsonl",
+      "count": 21,
+      "sha256": "2995e72b9ff8cc0ed5734aae9539de1a7f8ae2175bdeb3d4607b2288c0cd2712"
+    }
+  },
+  "row_count": 21,
+  "student": {
+    "engine": "llama.cpp",
+    "model_path": "models/llama3.1-8b-instruct-q4_k_m.gguf",
+    "binary_path": null,
+    "adapter_path": null,
+    "base_hf_repo": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "export_quant": "Q4_K_M",
+    "seed": 1337,
+    "ctx_window": 4096,
+    "n_gpu_layers": 1,
+    "max_tokens": 160,
+    "temperature": 0.1,
+    "top_p": 0.95,
+    "repeat_penalty": 1.1,
+    "stop": [
+      "</s>",
+      "###",
+      "User:",
+      "Assistant:"
+    ],
+    "timeout_seconds": 36000,
+    "max_retries": 1
+  },
+  "runner": {
+    "engine": "llama.cpp",
+    "model_path": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/models/student/llama3.1-8b-instruct-q4_k_m.gguf",
+    "binary_path": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/models/llama.cpp/llama-binary/llama-cli",
+    "adapter_path": null,
+    "llama_cmd": [
+      "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/models/llama.cpp/llama-binary/llama-cli",
+      "-m",
+      "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/models/student/llama3.1-8b-instruct-q4_k_m.gguf",
+      "-p",
+      "<prompt>",
+      "-n",
+      "160",
+      "-c",
+      "4096",
+      "-ngl",
+      "1",
+      "--temp",
+      "0.1",
+      "--top-p",
+      "0.95",
+      "--repeat-penalty",
+      "1.1",
+      "--seed",
+      "1337",
+      "--simple-io"
+    ],
+    "params": {
+      "ctx_window": 4096,
+      "n_gpu_layers": 1,
+      "max_tokens": 160,
+      "temperature": 0.1,
+      "top_p": 0.95,
+      "repeat_penalty": 1.1
+    },
+    "timeouts": {
+      "seconds": 36000,
+      "max_retries": 1
+    },
+    "last_command": null
+  },
+  "student_engine": "llama.cpp",
+  "metrics": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-195443/metrics.json",
+  "examples": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-195443/examples.jsonl",
+  "report_md": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-195443/report.md",
+  "report_pdf": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-195443/report.pdf",
+  "timings": {
+    "duration_seconds": 618.707
+  },
+  "seed": 1337,
+  "overlap_threshold": 0.55,
+  "warnings": [],
+  "config_snapshot": {
+    "project": {
+      "seed": 1337
+    },
+    "paths": {
+      "raw_pdf_dir": "corpus/raw",
+      "ocr_pdf_dir": "corpus/ocr",
+      "extract_dir": "corpus/extract",
+      "fused_dir": "corpus/fused",
+      "chunks_dir": "corpus/chunks",
+      "data_dir": "data",
+      "reports_dir": "reports",
+      "runs_dir": "runs"
+    },
+    "ocr": {
+      "mode": "auto",
+      "dpi": 300,
+      "lang": "eng",
+      "page_text_threshold_chars": 20,
+      "zone_detection": true
+    },
+    "fusion": {
+      "policy": "prefer_native",
+      "tie_break": "cleaner_string"
+    },
+    "chunk": {
+      "size": 1200,
+      "overlap": 200,
+      "protect_captions": true
+    },
+    "schema_cfg": {
+      "type": "sft_qa",
+      "max_seq_len": 2048,
+      "split": "90/10",
+      "disjoint_by_doc_id": true
+    },
+    "gates": {
+      "caption_coverage": 1.0,
+      "enforce_coverage": true,
+      "enforce_cleanliness": true,
+      "enforce_token_fit": true,
+      "enforce_disjoint_splits": true,
+      "enforce_determinism": true
+    },
+    "trainer": {
+      "tiny_steps": 100,
+      "checkpoint_every": 25,
+      "seed": 1337,
+      "mps_probe": true,
+      "mps_dtype": "bfloat16",
+      "dataloader": {
+        "num_workers": 0,
+        "persistent_workers": false
+      }
+    },
+    "teacher": {
+      "engine": "llama.cpp",
+      "model_path": "models/llama3.1-8b-instruct-q4_k_m.gguf",
+      "binary_path": null,
+      "adapter_path": null,
+      "seed": 0,
+      "ctx_window": 4096,
+      "n_gpu_layers": 1,
+      "max_tokens": 160,
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "repeat_penalty": 1.1,
+      "stop": [
+        "</s>",
+        "###",
+        "User:",
+        "Assistant:"
+      ],
+      "timeout_seconds": 90,
+      "max_retries": 2
+    },
+    "student": {
+      "engine": "llama.cpp",
+      "model_path": "models/llama3.1-8b-instruct-q4_k_m.gguf",
+      "binary_path": null,
+      "adapter_path": null,
+      "base_hf_repo": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "export_quant": "Q4_K_M",
+      "seed": 0,
+      "ctx_window": 4096,
+      "n_gpu_layers": 1,
+      "max_tokens": 160,
+      "temperature": 0.1,
+      "top_p": 0.95,
+      "repeat_penalty": 1.1,
+      "stop": [
+        "</s>",
+        "###",
+        "User:",
+        "Assistant:"
+      ],
+      "timeout_seconds": 36000,
+      "max_retries": 1
+    },
+    "distill": {
+      "prompt_template": "You are a NASA technical writer. Read the CONTEXT and produce a clear,\nself-contained answer (2-4 sentences) that explains the key idea for a lay-but-curious audience.\nDo not mention \"figure\", \"table\", page numbers, or captions. Do not quote verbatim.\nUse consistent units and expand acronyms on first use.\nCONTEXT:\n{{CONTEXT}}",
+      "min_answer_chars": 80,
+      "max_answer_chars": 700,
+      "forbid_prefixes": [
+        "Figure",
+        "Table"
+      ],
+      "overlap_lcs_max": 0.55,
+      "overlap_ngram_max": 0.7,
+      "requeue_limit": 200,
+      "max_per_doc": 200
+    },
+    "dataset_quality": {
+      "min_answer_chars": 80,
+      "min_prefix_chars": 2,
+      "max_overlap_ratio": 0.55
+    },
+    "model": {
+      "training": {
+        "max_steps": null,
+        "batch_size": 2,
+        "lr": 0.0003,
+        "save_every": 25,
+        "eval_every": 100
+      }
+    }
+  }
+}

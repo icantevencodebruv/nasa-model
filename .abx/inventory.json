@@ -1,0 +1,7122 @@
+[
+  {
+    "path": ".abx",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:37:33.143142+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".abx/health.json",
+    "is_dir": false,
+    "size": 200,
+    "mtime_utc": "2025-11-10T11:37:33.143242+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".abx/inventory.json",
+    "is_dir": false,
+    "size": 144216,
+    "mtime_utc": "2025-11-10T11:09:35.068417+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".env.example",
+    "is_dir": false,
+    "size": 123,
+    "mtime_utc": "2025-11-04T11:12:30.229553+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".github",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T18:47:13.205681+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".github/workflows",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T18:47:13.205744+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "is_dir": false,
+    "size": 880,
+    "mtime_utc": "2025-11-10T18:47:13.205816+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".gitignore",
+    "is_dir": false,
+    "size": 779,
+    "mtime_utc": "2025-11-10T18:44:22.910998+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".vscode",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T11:27:25.198655+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": ".vscode/settings.json",
+    "is_dir": false,
+    "size": 47,
+    "mtime_utc": "2025-11-04T11:27:25.244237+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "DATASETS.md",
+    "is_dir": false,
+    "size": 11373,
+    "mtime_utc": "2025-11-10T18:46:34.502494+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "LICENSE",
+    "is_dir": false,
+    "size": 10211,
+    "mtime_utc": "2025-11-04T11:12:30.229737+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "Makefile",
+    "is_dir": false,
+    "size": 747,
+    "mtime_utc": "2025-11-04T11:12:30.229835+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "README.md",
+    "is_dir": false,
+    "size": 12974,
+    "mtime_utc": "2025-11-10T18:45:17.261425+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "REPORTING.md",
+    "is_dir": false,
+    "size": 1353,
+    "mtime_utc": "2025-11-04T11:12:30.230032+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "SUMMARY.md",
+    "is_dir": false,
+    "size": 2540,
+    "mtime_utc": "2025-11-10T18:47:03.244486+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "USAGE.md",
+    "is_dir": false,
+    "size": 1610,
+    "mtime_utc": "2025-11-04T11:12:30.230126+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.616382+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/__init__.py",
+    "is_dir": false,
+    "size": 290,
+    "mtime_utc": "2025-11-04T11:12:30.230278+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/config",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.618144+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/config/__init__.py",
+    "is_dir": false,
+    "size": 50,
+    "mtime_utc": "2025-11-04T11:12:30.230578+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/config/defaults.yaml",
+    "is_dir": false,
+    "size": 1052,
+    "mtime_utc": "2025-11-04T11:12:30.230962+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/config/io.py",
+    "is_dir": false,
+    "size": 2224,
+    "mtime_utc": "2025-11-06T16:57:24.034036+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/config/schema.py",
+    "is_dir": false,
+    "size": 7272,
+    "mtime_utc": "2025-11-06T10:48:29.315801+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.621112+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/__init__.py",
+    "is_dir": false,
+    "size": 40,
+    "mtime_utc": "2025-11-04T11:12:30.231235+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/compare.py",
+    "is_dir": false,
+    "size": 4727,
+    "mtime_utc": "2025-11-04T11:12:30.232276+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/general_runner.py",
+    "is_dir": false,
+    "size": 4553,
+    "mtime_utc": "2025-11-06T10:48:29.316710+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/niche_runner.py",
+    "is_dir": false,
+    "size": 5109,
+    "mtime_utc": "2025-11-04T11:12:30.232512+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/pipeline.py",
+    "is_dir": false,
+    "size": 1515,
+    "mtime_utc": "2025-11-06T10:48:29.316819+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/eval/types.py",
+    "is_dir": false,
+    "size": 4278,
+    "mtime_utc": "2025-11-04T11:12:30.232729+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/io",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.618479+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/io/__init__.py",
+    "is_dir": false,
+    "size": 55,
+    "mtime_utc": "2025-11-04T11:12:30.232873+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/io/datasets.py",
+    "is_dir": false,
+    "size": 11576,
+    "mtime_utc": "2025-11-06T16:54:51.982427+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/io/sinks.py",
+    "is_dir": false,
+    "size": 1841,
+    "mtime_utc": "2025-11-04T11:12:30.233580+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/io/validators.py",
+    "is_dir": false,
+    "size": 827,
+    "mtime_utc": "2025-11-06T16:57:41.855508+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/models",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.619420+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/models/__init__.py",
+    "is_dir": false,
+    "size": 52,
+    "mtime_utc": "2025-11-04T11:12:30.233844+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/models/hf_local_adapter.py",
+    "is_dir": false,
+    "size": 3814,
+    "mtime_utc": "2025-11-06T10:48:29.318110+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/models/interfaces.py",
+    "is_dir": false,
+    "size": 1595,
+    "mtime_utc": "2025-11-04T11:12:30.234528+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/models/vllm_adapter.py",
+    "is_dir": false,
+    "size": 3105,
+    "mtime_utc": "2025-11-04T11:12:30.234607+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.617517+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/__init__.py",
+    "is_dir": false,
+    "size": 891,
+    "mtime_utc": "2025-11-10T11:27:42.438938+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/config.py",
+    "is_dir": false,
+    "size": 7863,
+    "mtime_utc": "2025-11-10T18:29:58.924330+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/dataset.py",
+    "is_dir": false,
+    "size": 24140,
+    "mtime_utc": "2025-11-10T18:31:58.529246+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/dataset_tools.py",
+    "is_dir": false,
+    "size": 2112,
+    "mtime_utc": "2025-11-06T16:59:24.578981+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/distill.py",
+    "is_dir": false,
+    "size": 14991,
+    "mtime_utc": "2025-11-10T18:32:16.142271+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/docs.py",
+    "is_dir": false,
+    "size": 18912,
+    "mtime_utc": "2025-11-10T11:35:19.671264+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/eval.py",
+    "is_dir": false,
+    "size": 39889,
+    "mtime_utc": "2025-11-10T20:28:02.288193+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/io_utils.py",
+    "is_dir": false,
+    "size": 2359,
+    "mtime_utc": "2025-11-06T11:41:21.596437+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/pdf_pipeline.py",
+    "is_dir": false,
+    "size": 18296,
+    "mtime_utc": "2025-11-06T12:18:20.750748+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/quality.py",
+    "is_dir": false,
+    "size": 4531,
+    "mtime_utc": "2025-11-10T11:15:01.045332+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/training.py",
+    "is_dir": false,
+    "size": 16058,
+    "mtime_utc": "2025-11-10T18:28:29.310627+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/pipeline/utils.py",
+    "is_dir": false,
+    "size": 2941,
+    "mtime_utc": "2025-11-10T11:16:46.044754+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/report",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.620491+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/report/__init__.py",
+    "is_dir": false,
+    "size": 31,
+    "mtime_utc": "2025-11-04T11:12:30.234747+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/report/figures.py",
+    "is_dir": false,
+    "size": 2266,
+    "mtime_utc": "2025-11-04T11:12:30.235409+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/report/render.py",
+    "is_dir": false,
+    "size": 7742,
+    "mtime_utc": "2025-11-04T11:12:30.235527+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/retrieval",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.619701+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/retrieval/__init__.py",
+    "is_dir": false,
+    "size": 61,
+    "mtime_utc": "2025-11-04T11:12:30.235666+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/retrieval/embed.py",
+    "is_dir": false,
+    "size": 1747,
+    "mtime_utc": "2025-11-04T11:12:30.236053+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/retrieval/retrieve.py",
+    "is_dir": false,
+    "size": 1044,
+    "mtime_utc": "2025-11-04T11:12:30.236131+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/teacher",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.621450+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/teacher/runner.py",
+    "is_dir": false,
+    "size": 11050,
+    "mtime_utc": "2025-11-10T18:32:42.713498+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/tune",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.620221+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/tune/__init__.py",
+    "is_dir": false,
+    "size": 44,
+    "mtime_utc": "2025-11-04T11:12:30.236308+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/tune/data_prep.py",
+    "is_dir": false,
+    "size": 4647,
+    "mtime_utc": "2025-11-06T16:55:07.750852+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/tune/lora_trainer.py",
+    "is_dir": false,
+    "size": 5852,
+    "mtime_utc": "2025-11-07T12:49:06.446724+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.619021+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/__init__.py",
+    "is_dir": false,
+    "size": 41,
+    "mtime_utc": "2025-11-04T11:12:30.237040+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/cost.py",
+    "is_dir": false,
+    "size": 561,
+    "mtime_utc": "2025-11-04T11:12:30.237617+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/env.py",
+    "is_dir": false,
+    "size": 968,
+    "mtime_utc": "2025-11-04T11:12:30.237706+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/logging.py",
+    "is_dir": false,
+    "size": 573,
+    "mtime_utc": "2025-11-04T11:12:30.237833+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/seeding.py",
+    "is_dir": false,
+    "size": 1263,
+    "mtime_utc": "2025-11-04T11:12:30.237915+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx/utils/timing.py",
+    "is_dir": false,
+    "size": 585,
+    "mtime_utc": "2025-11-04T11:12:30.237993+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "abx.yml",
+    "is_dir": false,
+    "size": 1302,
+    "mtime_utc": "2025-11-06T16:59:10.646231+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:37:02.013523+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:11.326646+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata/hf_model_id.txt",
+    "is_dir": false,
+    "size": 67,
+    "mtime_utc": "2025-11-04T14:37:59.411770+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata/poetry_version.txt",
+    "is_dir": false,
+    "size": 23,
+    "mtime_utc": "2025-11-04T14:37:11.384597+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata/python_version.txt",
+    "is_dir": false,
+    "size": 75,
+    "mtime_utc": "2025-11-04T14:37:07.554544+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata/requirements.txt",
+    "is_dir": false,
+    "size": 1846,
+    "mtime_utc": "2025-11-04T14:37:44.379140+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "artifacts/runtime_metadata/vllm_launch_flags.txt",
+    "is_dir": false,
+    "size": 116,
+    "mtime_utc": "2025-11-04T14:38:17.410342+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "audits",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:24:32.083730+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "audits/answer_quality.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:24:32.083314+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "audits/summary.md",
+    "is_dir": false,
+    "size": 184,
+    "mtime_utc": "2025-11-09T18:24:32.083628+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:39:38.987567+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/layouts",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:40:13.487369+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/layouts/layout_one.jpg",
+    "is_dir": false,
+    "size": 49692,
+    "mtime_utc": "2025-11-04T14:40:13.470884+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/layouts/layout_three.jpg",
+    "is_dir": false,
+    "size": 55976,
+    "mtime_utc": "2025-11-04T14:40:13.489475+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/layouts/layout_two.jpg",
+    "is_dir": false,
+    "size": 52492,
+    "mtime_utc": "2025-11-04T14:40:13.480218+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:55.307965+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/makhachev",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:39:06.422489+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/makhachev/sourcing_plan.md",
+    "is_dir": false,
+    "size": 1755,
+    "mtime_utc": "2025-11-04T14:39:06.422608+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/mcgregor",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:39:29.087000+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/mcgregor/sourcing_plan.md",
+    "is_dir": false,
+    "size": 1913,
+    "mtime_utc": "2025-11-04T14:39:29.087281+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/topuria",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:39:13.739159+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "boxing_enigma/refs/topuria/sourcing_plan.md",
+    "is_dir": false,
+    "size": 1628,
+    "mtime_utc": "2025-11-04T14:39:13.739264+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "cli",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.628505+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "cli/__init__.py",
+    "is_dir": false,
+    "size": 47,
+    "mtime_utc": "2025-11-04T11:12:30.238114+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "cli/main.py",
+    "is_dir": false,
+    "size": 46572,
+    "mtime_utc": "2025-11-10T18:31:40.912564+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "constraints",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T11:12:30.238667+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "constraints/constraints-macos-arm.txt",
+    "is_dir": false,
+    "size": 379,
+    "mtime_utc": "2025-11-04T11:12:30.238703+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:08:36.760691+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/Users Guide.pdf",
+    "is_dir": false,
+    "size": 1975694,
+    "mtime_utc": "2025-11-04T11:56:18.660535+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/chunks",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:24:32.084026+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/chunks/distill_requeue.jsonl",
+    "is_dir": false,
+    "size": 6226,
+    "mtime_utc": "2025-11-09T15:26:48.715060+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/chunks/metadata.jsonl",
+    "is_dir": false,
+    "size": 2105058,
+    "mtime_utc": "2025-11-07T10:06:05.053132+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/chunks/requeue.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:24:32.083862+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/chunks/sample_metadata.jsonl",
+    "is_dir": false,
+    "size": 10131,
+    "mtime_utc": "2025-11-07T10:06:05.053821+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:23:08.958298+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:11.803365+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19910008828.jsonl",
+    "is_dir": false,
+    "size": 252253,
+    "mtime_utc": "2025-11-06T13:42:57.259890+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009588.jsonl",
+    "is_dir": false,
+    "size": 40108,
+    "mtime_utc": "2025-11-06T13:42:57.347024+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009589.jsonl",
+    "is_dir": false,
+    "size": 16534,
+    "mtime_utc": "2025-11-06T13:42:57.377777+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009591.jsonl",
+    "is_dir": false,
+    "size": 83493,
+    "mtime_utc": "2025-11-06T13:42:57.513172+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009593.jsonl",
+    "is_dir": false,
+    "size": 10027,
+    "mtime_utc": "2025-11-06T13:42:57.535532+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009594.jsonl",
+    "is_dir": false,
+    "size": 17792,
+    "mtime_utc": "2025-11-06T13:42:57.569534+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009597.jsonl",
+    "is_dir": false,
+    "size": 49900,
+    "mtime_utc": "2025-11-06T13:42:57.684479+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/19920009598.jsonl",
+    "is_dir": false,
+    "size": 17485,
+    "mtime_utc": "2025-11-06T13:42:57.717058+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20140016869.jsonl",
+    "is_dir": false,
+    "size": 115269,
+    "mtime_utc": "2025-11-06T13:42:57.971220+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20150010977.jsonl",
+    "is_dir": false,
+    "size": 132621,
+    "mtime_utc": "2025-11-06T13:42:58.490695+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20150018047.jsonl",
+    "is_dir": false,
+    "size": 6839,
+    "mtime_utc": "2025-11-06T13:42:58.518689+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20160001443.jsonl",
+    "is_dir": false,
+    "size": 43686,
+    "mtime_utc": "2025-11-06T13:42:58.627352+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20190000011.jsonl",
+    "is_dir": false,
+    "size": 89365,
+    "mtime_utc": "2025-11-06T13:42:59.143196+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/20190030294.jsonl",
+    "is_dir": false,
+    "size": 30794,
+    "mtime_utc": "2025-11-06T13:42:59.274044+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/2023_nsrec_poster.jsonl",
+    "is_dir": false,
+    "size": 20569,
+    "mtime_utc": "2025-11-06T13:42:59.461520+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/2024_aas_mccgei.jsonl",
+    "is_dir": false,
+    "size": 117151,
+    "mtime_utc": "2025-11-06T13:42:59.797531+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/aas20649_artemis1_trajectory_design_optimization.jsonl",
+    "is_dir": false,
+    "size": 101009,
+    "mtime_utc": "2025-11-06T13:43:00.310578+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/aas_23_138.jsonl",
+    "is_dir": false,
+    "size": 69248,
+    "mtime_utc": "2025-11-06T13:43:00.652476+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/aas_23_138_presentation_final.jsonl",
+    "is_dir": false,
+    "size": 62730,
+    "mtime_utc": "2025-11-06T13:43:00.832783+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/aas_24_174_orion_artemis_i_entry_performance.jsonl",
+    "is_dir": false,
+    "size": 72175,
+    "mtime_utc": "2025-11-06T13:43:01.065258+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/agrawal_abbott_presentation.jsonl",
+    "is_dir": false,
+    "size": 38706,
+    "mtime_utc": "2025-11-06T13:43:01.199952+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis1_history_rev_1.jsonl",
+    "is_dir": false,
+    "size": 85392,
+    "mtime_utc": "2025-11-06T13:43:04.252292+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis_and_ethics_lessons_learned.jsonl",
+    "is_dir": false,
+    "size": 82177,
+    "mtime_utc": "2025-11-06T13:43:01.840245+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis_gateway_for_town_hall_v7.jsonl",
+    "is_dir": false,
+    "size": 80402,
+    "mtime_utc": "2025-11-06T13:43:02.214154+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis_i_reference_guide_inter.jsonl",
+    "is_dir": false,
+    "size": 444271,
+    "mtime_utc": "2025-11-06T13:43:09.994094+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis_plan_20200921.jsonl",
+    "is_dir": false,
+    "size": 184167,
+    "mtime_utc": "2025-11-06T13:43:10.778692+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/artemis_presentation.jsonl",
+    "is_dir": false,
+    "size": 41086,
+    "mtime_utc": "2025-11-06T13:43:01.335250+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/ascend_presentation.jsonl",
+    "is_dir": false,
+    "size": 35206,
+    "mtime_utc": "2025-11-06T13:43:04.375954+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/ccmpp_2023_gateway_ind_env_presentation_strives.jsonl",
+    "is_dir": false,
+    "size": 70940,
+    "mtime_utc": "2025-11-06T13:43:04.615890+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/cohenartemispresentation.jsonl",
+    "is_dir": false,
+    "size": 80722,
+    "mtime_utc": "2025-11-06T13:43:04.859998+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/combined_mission_fact_sheets_finalv2_05302026_1207pm.jsonl",
+    "is_dir": false,
+    "size": 148006,
+    "mtime_utc": "2025-11-06T13:43:11.579333+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/esdmd_fact_sheet.jsonl",
+    "is_dir": false,
+    "size": 12863,
+    "mtime_utc": "2025-11-06T13:43:11.641626+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/eva_ops_101_for_artemis_3_external_teams.jsonl",
+    "is_dir": false,
+    "size": 63474,
+    "mtime_utc": "2025-11-06T13:43:05.035959+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/final_aas_aiaa_sfm_final_zoloty.jsonl",
+    "is_dir": false,
+    "size": 42454,
+    "mtime_utc": "2025-11-06T13:43:05.242052+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/fs_2014_08_004_jsc_orion_quickfacts_web.jsonl",
+    "is_dir": false,
+    "size": 12779,
+    "mtime_utc": "2025-11-06T13:43:11.677388+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/gateway_program_status_and_overview_22corrected.jsonl",
+    "is_dir": false,
+    "size": 45464,
+    "mtime_utc": "2025-11-06T13:43:05.896454+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/gateway_sepforecasting_esww2023_whitman_sm.jsonl",
+    "is_dir": false,
+    "size": 23733,
+    "mtime_utc": "2025-11-06T13:43:05.986020+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/hagerty_2022.jsonl",
+    "is_dir": false,
+    "size": 49723,
+    "mtime_utc": "2025-11-06T13:43:06.174694+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240.jsonl",
+    "is_dir": false,
+    "size": 41744,
+    "mtime_utc": "2025-11-06T13:43:06.342786+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/iac_2022_manuscript_gateway_utilization_capabilities_and_status.jsonl",
+    "is_dir": false,
+    "size": 30494,
+    "mtime_utc": "2025-11-06T13:43:07.010437+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/iac_2023_gateway_m_anderson_rev_a.jsonl",
+    "is_dir": false,
+    "size": 79871,
+    "mtime_utc": "2025-11-06T13:43:06.737746+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/ieee_gateway_overview_final_100223.jsonl",
+    "is_dir": false,
+    "size": 46350,
+    "mtime_utc": "2025-11-06T13:43:07.190960+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/nsrec2023_final.jsonl",
+    "is_dir": false,
+    "size": 28716,
+    "mtime_utc": "2025-11-06T13:43:07.309710+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_asymmetry_revisited_09.jsonl",
+    "is_dir": false,
+    "size": 56854,
+    "mtime_utc": "2025-11-06T13:43:07.980232+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_at_ames.jsonl",
+    "is_dir": false,
+    "size": 65013,
+    "mtime_utc": "2025-11-06T13:43:07.513800+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_factsheet.jsonl",
+    "is_dir": false,
+    "size": 14722,
+    "mtime_utc": "2025-11-06T13:43:11.778502+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_lhch_summary_larson_lininger_47amsv2.jsonl",
+    "is_dir": false,
+    "size": 21379,
+    "mtime_utc": "2025-11-06T13:43:08.066877+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_overview_fs_330121.jsonl",
+    "is_dir": false,
+    "size": 6237,
+    "mtime_utc": "2025-11-06T13:43:11.803277+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/orion_recovery.jsonl",
+    "is_dir": false,
+    "size": 9946,
+    "mtime_utc": "2025-11-06T13:43:11.718390+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/native/users_guide.jsonl",
+    "is_dir": false,
+    "size": 106263,
+    "mtime_utc": "2025-11-06T13:43:08.423615+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:27.257606+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19910008828.jsonl",
+    "is_dir": false,
+    "size": 88,
+    "mtime_utc": "2025-11-06T13:43:12.949184+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009588.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.032530+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009589.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.061234+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009591.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.189664+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009593.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.210710+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009594.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.244223+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009597.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.355186+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/19920009598.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.385639+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20140016869.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:13.687800+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20150010977.jsonl",
+    "is_dir": false,
+    "size": 88,
+    "mtime_utc": "2025-11-06T13:43:14.132555+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20150018047.jsonl",
+    "is_dir": false,
+    "size": 404,
+    "mtime_utc": "2025-11-06T13:43:14.159278+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20160001443.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:14.261415+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20190000011.jsonl",
+    "is_dir": false,
+    "size": 407,
+    "mtime_utc": "2025-11-06T13:43:14.841894+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/20190030294.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:14.970959+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/2023_nsrec_poster.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:15.091998+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/2024_aas_mccgei.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:15.411182+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/aas20649_artemis1_trajectory_design_optimization.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:15.933593+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/aas_23_138.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:16.267759+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/aas_23_138_presentation_final.jsonl",
+    "is_dir": false,
+    "size": 107,
+    "mtime_utc": "2025-11-06T13:43:16.444904+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/aas_24_174_orion_artemis_i_entry_performance.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:16.733025+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/agrawal_abbott_presentation.jsonl",
+    "is_dir": false,
+    "size": 2304,
+    "mtime_utc": "2025-11-06T13:43:16.870502+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis1_history_rev_1.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:18.895647+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis_and_ethics_lessons_learned.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:19.325131+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis_gateway_for_town_hall_v7.jsonl",
+    "is_dir": false,
+    "size": 550,
+    "mtime_utc": "2025-11-06T13:43:19.706370+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis_i_reference_guide_inter.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:21.258087+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis_plan_20200921.jsonl",
+    "is_dir": false,
+    "size": 5615,
+    "mtime_utc": "2025-11-06T13:43:22.077984+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/artemis_presentation.jsonl",
+    "is_dir": false,
+    "size": 1863,
+    "mtime_utc": "2025-11-06T13:43:22.209692+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/ascend_presentation.jsonl",
+    "is_dir": false,
+    "size": 254,
+    "mtime_utc": "2025-11-06T13:43:22.332465+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/ccmpp_2023_gateway_ind_env_presentation_strives.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:22.566733+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/cohenartemispresentation.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:22.795111+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/combined_mission_fact_sheets_finalv2_05302026_1207pm.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:23.548656+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/esdmd_fact_sheet.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:23.610267+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/eva_ops_101_for_artemis_3_external_teams.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:23.787862+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/final_aas_aiaa_sfm_final_zoloty.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:23.983629+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/fs_2014_08_004_jsc_orion_quickfacts_web.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:24.019315+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/gateway_program_status_and_overview_22corrected.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:24.663032+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/gateway_sepforecasting_esww2023_whitman_sm.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:24.748493+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/hagerty_2022.jsonl",
+    "is_dir": false,
+    "size": 4678,
+    "mtime_utc": "2025-11-06T13:43:24.957324+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:25.113542+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/iac_2022_manuscript_gateway_utilization_capabilities_and_status.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:25.310325+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/iac_2023_gateway_m_anderson_rev_a.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:25.682310+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/ieee_gateway_overview_final_100223.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:25.919563+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/nsrec2023_final.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.034056+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_asymmetry_revisited_09.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.496164+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_at_ames.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.693345+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_factsheet.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.753749+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_lhch_summary_larson_lininger_47amsv2.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.840472+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_overview_fs_330121.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.864752+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/orion_recovery.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:26.905294+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extract/ocr/users_guide.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:43:27.257457+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/extracted",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T12:52:49.742579+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T10:05:57.350049+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19910008828.jsonl",
+    "is_dir": false,
+    "size": 252396,
+    "mtime_utc": "2025-11-07T10:05:57.235121+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009588.jsonl",
+    "is_dir": false,
+    "size": 40492,
+    "mtime_utc": "2025-11-07T10:05:57.237737+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009589.jsonl",
+    "is_dir": false,
+    "size": 16726,
+    "mtime_utc": "2025-11-07T10:05:57.239148+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009591.jsonl",
+    "is_dir": false,
+    "size": 83925,
+    "mtime_utc": "2025-11-07T10:05:57.242199+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009593.jsonl",
+    "is_dir": false,
+    "size": 10123,
+    "mtime_utc": "2025-11-07T10:05:57.243325+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009594.jsonl",
+    "is_dir": false,
+    "size": 17888,
+    "mtime_utc": "2025-11-07T10:05:57.244387+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009597.jsonl",
+    "is_dir": false,
+    "size": 50236,
+    "mtime_utc": "2025-11-07T10:05:57.246309+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/19920009598.jsonl",
+    "is_dir": false,
+    "size": 17629,
+    "mtime_utc": "2025-11-07T10:05:57.247378+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20140016869.jsonl",
+    "is_dir": false,
+    "size": 115917,
+    "mtime_utc": "2025-11-07T10:05:57.250670+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20150010977.jsonl",
+    "is_dir": false,
+    "size": 133627,
+    "mtime_utc": "2025-11-07T10:05:57.254951+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20150018047.jsonl",
+    "is_dir": false,
+    "size": 7333,
+    "mtime_utc": "2025-11-07T10:05:57.256232+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20160001443.jsonl",
+    "is_dir": false,
+    "size": 43926,
+    "mtime_utc": "2025-11-07T10:05:57.257869+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20190000011.jsonl",
+    "is_dir": false,
+    "size": 90367,
+    "mtime_utc": "2025-11-07T10:05:57.261394+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/20190030294.jsonl",
+    "is_dir": false,
+    "size": 30938,
+    "mtime_utc": "2025-11-07T10:05:57.262925+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/2023_nsrec_poster.jsonl",
+    "is_dir": false,
+    "size": 20593,
+    "mtime_utc": "2025-11-07T10:05:57.263836+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/2024_aas_mccgei.jsonl",
+    "is_dir": false,
+    "size": 117631,
+    "mtime_utc": "2025-11-07T10:05:57.266864+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/aas20649_artemis1_trajectory_design_optimization.jsonl",
+    "is_dir": false,
+    "size": 101489,
+    "mtime_utc": "2025-11-07T10:05:57.269879+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/aas_23_138.jsonl",
+    "is_dir": false,
+    "size": 69704,
+    "mtime_utc": "2025-11-07T10:05:57.271748+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/aas_23_138_presentation_final.jsonl",
+    "is_dir": false,
+    "size": 63329,
+    "mtime_utc": "2025-11-07T10:05:57.274322+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/aas_24_174_orion_artemis_i_entry_performance.jsonl",
+    "is_dir": false,
+    "size": 72631,
+    "mtime_utc": "2025-11-07T10:05:57.276537+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/agrawal_abbott_presentation.jsonl",
+    "is_dir": false,
+    "size": 40838,
+    "mtime_utc": "2025-11-07T10:05:57.278859+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis1_history_rev_1.jsonl",
+    "is_dir": false,
+    "size": 85872,
+    "mtime_utc": "2025-11-07T10:05:57.281380+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis_and_ethics_lessons_learned.jsonl",
+    "is_dir": false,
+    "size": 82465,
+    "mtime_utc": "2025-11-07T10:05:57.283473+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis_gateway_for_town_hall_v7.jsonl",
+    "is_dir": false,
+    "size": 81597,
+    "mtime_utc": "2025-11-07T10:05:57.287884+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis_i_reference_guide_inter.jsonl",
+    "is_dir": false,
+    "size": 446431,
+    "mtime_utc": "2025-11-07T10:05:57.298296+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis_plan_20200921.jsonl",
+    "is_dir": false,
+    "size": 189560,
+    "mtime_utc": "2025-11-07T10:05:57.304324+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/artemis_presentation.jsonl",
+    "is_dir": false,
+    "size": 43139,
+    "mtime_utc": "2025-11-07T10:05:57.306482+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/ascend_presentation.jsonl",
+    "is_dir": false,
+    "size": 35664,
+    "mtime_utc": "2025-11-07T10:05:57.309580+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/ccmpp_2023_gateway_ind_env_presentation_strives.jsonl",
+    "is_dir": false,
+    "size": 71444,
+    "mtime_utc": "2025-11-07T10:05:57.311956+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/cohenartemispresentation.jsonl",
+    "is_dir": false,
+    "size": 81178,
+    "mtime_utc": "2025-11-07T10:05:57.314758+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/combined_mission_fact_sheets_finalv2_05302026_1207pm.jsonl",
+    "is_dir": false,
+    "size": 148654,
+    "mtime_utc": "2025-11-07T10:05:57.318828+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/esdmd_fact_sheet.jsonl",
+    "is_dir": false,
+    "size": 12911,
+    "mtime_utc": "2025-11-07T10:05:57.319909+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/eva_ops_101_for_artemis_3_external_teams.jsonl",
+    "is_dir": false,
+    "size": 63953,
+    "mtime_utc": "2025-11-07T10:05:57.322175+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/final_aas_aiaa_sfm_final_zoloty.jsonl",
+    "is_dir": false,
+    "size": 42742,
+    "mtime_utc": "2025-11-07T10:05:57.323893+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/fs_2014_08_004_jsc_orion_quickfacts_web.jsonl",
+    "is_dir": false,
+    "size": 12827,
+    "mtime_utc": "2025-11-07T10:05:57.324759+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/gateway_program_status_and_overview_22corrected.jsonl",
+    "is_dir": false,
+    "size": 45584,
+    "mtime_utc": "2025-11-07T10:05:57.326573+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/gateway_sepforecasting_esww2023_whitman_sm.jsonl",
+    "is_dir": false,
+    "size": 23997,
+    "mtime_utc": "2025-11-07T10:05:57.327780+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/hagerty_2022.jsonl",
+    "is_dir": false,
+    "size": 54194,
+    "mtime_utc": "2025-11-07T10:05:57.330342+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240.jsonl",
+    "is_dir": false,
+    "size": 41864,
+    "mtime_utc": "2025-11-07T10:05:57.331844+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/iac_2022_manuscript_gateway_utilization_capabilities_and_status.jsonl",
+    "is_dir": false,
+    "size": 30590,
+    "mtime_utc": "2025-11-07T10:05:57.333071+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/iac_2023_gateway_m_anderson_rev_a.jsonl",
+    "is_dir": false,
+    "size": 80111,
+    "mtime_utc": "2025-11-07T10:05:57.335167+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/ieee_gateway_overview_final_100223.jsonl",
+    "is_dir": false,
+    "size": 46470,
+    "mtime_utc": "2025-11-07T10:05:57.338166+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/nsrec2023_final.jsonl",
+    "is_dir": false,
+    "size": 28836,
+    "mtime_utc": "2025-11-07T10:05:57.339656+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_asymmetry_revisited_09.jsonl",
+    "is_dir": false,
+    "size": 57430,
+    "mtime_utc": "2025-11-07T10:05:57.341382+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_at_ames.jsonl",
+    "is_dir": false,
+    "size": 65829,
+    "mtime_utc": "2025-11-07T10:05:57.343909+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_factsheet.jsonl",
+    "is_dir": false,
+    "size": 14818,
+    "mtime_utc": "2025-11-07T10:05:57.344788+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_lhch_summary_larson_lininger_47amsv2.jsonl",
+    "is_dir": false,
+    "size": 21547,
+    "mtime_utc": "2025-11-07T10:05:57.345919+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_overview_fs_330121.jsonl",
+    "is_dir": false,
+    "size": 6285,
+    "mtime_utc": "2025-11-07T10:05:57.346437+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/orion_recovery.jsonl",
+    "is_dir": false,
+    "size": 9994,
+    "mtime_utc": "2025-11-07T10:05:57.346967+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/fused/users_guide.jsonl",
+    "is_dir": false,
+    "size": 106719,
+    "mtime_utc": "2025-11-07T10:05:57.349903+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T10:05:38.267349+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19910008828.ocr.json",
+    "is_dir": false,
+    "size": 586,
+    "mtime_utc": "2025-11-07T09:59:33.493746+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19910008828.pdf",
+    "is_dir": false,
+    "size": 347561,
+    "mtime_utc": "2025-11-07T09:59:31.560316+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009588.ocr.json",
+    "is_dir": false,
+    "size": 1549,
+    "mtime_utc": "2025-11-07T09:59:35.975747+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009588.pdf",
+    "is_dir": false,
+    "size": 390473,
+    "mtime_utc": "2025-11-07T09:59:34.777197+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009589.ocr.json",
+    "is_dir": false,
+    "size": 766,
+    "mtime_utc": "2025-11-07T09:59:37.246273+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009589.pdf",
+    "is_dir": false,
+    "size": 236815,
+    "mtime_utc": "2025-11-07T09:59:36.545455+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009591.ocr.json",
+    "is_dir": false,
+    "size": 1743,
+    "mtime_utc": "2025-11-07T09:59:40.475886+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009591.pdf",
+    "is_dir": false,
+    "size": 527243,
+    "mtime_utc": "2025-11-07T09:59:38.697969+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009593.ocr.json",
+    "is_dir": false,
+    "size": 384,
+    "mtime_utc": "2025-11-07T09:59:41.382559+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009593.pdf",
+    "is_dir": false,
+    "size": 109445,
+    "mtime_utc": "2025-11-07T09:59:40.955329+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009594.ocr.json",
+    "is_dir": false,
+    "size": 388,
+    "mtime_utc": "2025-11-07T09:59:42.419617+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009594.pdf",
+    "is_dir": false,
+    "size": 99390,
+    "mtime_utc": "2025-11-07T09:59:41.993470+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009597.ocr.json",
+    "is_dir": false,
+    "size": 1351,
+    "mtime_utc": "2025-11-07T09:59:45.140669+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009597.pdf",
+    "is_dir": false,
+    "size": 355557,
+    "mtime_utc": "2025-11-07T09:59:43.318459+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009598.ocr.json",
+    "is_dir": false,
+    "size": 580,
+    "mtime_utc": "2025-11-07T09:59:46.065950+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/19920009598.pdf",
+    "is_dir": false,
+    "size": 174207,
+    "mtime_utc": "2025-11-07T09:59:45.588888+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20140016869.ocr.json",
+    "is_dir": false,
+    "size": 2656,
+    "mtime_utc": "2025-11-07T09:59:48.298378+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20140016869.pdf",
+    "is_dir": false,
+    "size": 914577,
+    "mtime_utc": "2025-11-07T09:59:47.219413+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20150010977.ocr.json",
+    "is_dir": false,
+    "size": 4101,
+    "mtime_utc": "2025-11-07T09:59:53.192715+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20150010977.pdf",
+    "is_dir": false,
+    "size": 1352239,
+    "mtime_utc": "2025-11-07T09:59:51.904474+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20150018047.ocr.json",
+    "is_dir": false,
+    "size": 672,
+    "mtime_utc": "2025-11-07T09:59:54.409376+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20150018047.pdf",
+    "is_dir": false,
+    "size": 4416616,
+    "mtime_utc": "2025-11-07T09:59:53.849901+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20160001443.ocr.json",
+    "is_dir": false,
+    "size": 981,
+    "mtime_utc": "2025-11-07T09:59:56.660904+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20160001443.pdf",
+    "is_dir": false,
+    "size": 2619347,
+    "mtime_utc": "2025-11-07T09:59:56.299708+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20190000011.ocr.json",
+    "is_dir": false,
+    "size": 2701,
+    "mtime_utc": "2025-11-07T10:00:05.444600+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20190000011.pdf",
+    "is_dir": false,
+    "size": 4053393,
+    "mtime_utc": "2025-11-07T10:00:04.007905+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20190030294.ocr.json",
+    "is_dir": false,
+    "size": 588,
+    "mtime_utc": "2025-11-07T10:00:07.036415+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/20190030294.pdf",
+    "is_dir": false,
+    "size": 1156451,
+    "mtime_utc": "2025-11-07T10:00:06.595192+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/2023_nsrec_poster.ocr.json",
+    "is_dir": false,
+    "size": 102,
+    "mtime_utc": "2025-11-07T10:00:09.212862+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/2023_nsrec_poster.pdf",
+    "is_dir": false,
+    "size": 844058,
+    "mtime_utc": "2025-11-07T10:00:08.647952+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/2024_aas_mccgei.ocr.json",
+    "is_dir": false,
+    "size": 1973,
+    "mtime_utc": "2025-11-07T10:00:12.119887+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/2024_aas_mccgei.pdf",
+    "is_dir": false,
+    "size": 17619832,
+    "mtime_utc": "2025-11-07T10:00:11.346800+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas20649_artemis1_trajectory_design_optimization.ocr.json",
+    "is_dir": false,
+    "size": 1971,
+    "mtime_utc": "2025-11-07T10:00:15.885910+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas20649_artemis1_trajectory_design_optimization.pdf",
+    "is_dir": false,
+    "size": 1048287,
+    "mtime_utc": "2025-11-07T10:00:14.880127+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_23_138.ocr.json",
+    "is_dir": false,
+    "size": 1872,
+    "mtime_utc": "2025-11-07T10:00:20.131339+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_23_138.pdf",
+    "is_dir": false,
+    "size": 9194152,
+    "mtime_utc": "2025-11-07T10:00:19.163225+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_23_138_presentation_final.ocr.json",
+    "is_dir": false,
+    "size": 2416,
+    "mtime_utc": "2025-11-07T10:00:26.491939+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_23_138_presentation_final.pdf",
+    "is_dir": false,
+    "size": 8026610,
+    "mtime_utc": "2025-11-07T10:00:24.506332+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_24_174_orion_artemis_i_entry_performance.ocr.json",
+    "is_dir": false,
+    "size": 1870,
+    "mtime_utc": "2025-11-07T10:00:29.843719+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/aas_24_174_orion_artemis_i_entry_performance.pdf",
+    "is_dir": false,
+    "size": 11187782,
+    "mtime_utc": "2025-11-07T10:00:29.043967+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/agrawal_abbott_presentation.ocr.json",
+    "is_dir": false,
+    "size": 4500,
+    "mtime_utc": "2025-11-07T10:01:40.284381+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/agrawal_abbott_presentation.pdf",
+    "is_dir": false,
+    "size": 10802113,
+    "mtime_utc": "2025-11-07T10:01:28.488506+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis1_history_rev_1.ocr.json",
+    "is_dir": false,
+    "size": 1963,
+    "mtime_utc": "2025-11-07T10:03:27.278249+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis1_history_rev_1.pdf",
+    "is_dir": false,
+    "size": 4847659,
+    "mtime_utc": "2025-11-07T10:03:20.734861+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_and_ethics_lessons_learned.ocr.json",
+    "is_dir": false,
+    "size": 1179,
+    "mtime_utc": "2025-11-07T10:02:30.974660+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_and_ethics_lessons_learned.pdf",
+    "is_dir": false,
+    "size": 310703,
+    "mtime_utc": "2025-11-07T10:02:30.203029+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_gateway_for_town_hall_v7.ocr.json",
+    "is_dir": false,
+    "size": 4827,
+    "mtime_utc": "2025-11-07T10:03:08.974368+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_gateway_for_town_hall_v7.pdf",
+    "is_dir": false,
+    "size": 10028935,
+    "mtime_utc": "2025-11-07T10:03:02.902471+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_i_reference_guide_inter.ocr.json",
+    "is_dir": false,
+    "size": 8859,
+    "mtime_utc": "2025-11-07T10:05:07.606421+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_i_reference_guide_inter.pdf",
+    "is_dir": false,
+    "size": 5770379,
+    "mtime_utc": "2025-11-07T10:05:04.735777+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_plan_20200921.ocr.json",
+    "is_dir": false,
+    "size": 7189,
+    "mtime_utc": "2025-11-07T10:05:20.724972+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_plan_20200921.pdf",
+    "is_dir": false,
+    "size": 36422015,
+    "mtime_utc": "2025-11-07T10:05:12.337512+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_presentation.ocr.json",
+    "is_dir": false,
+    "size": 4045,
+    "mtime_utc": "2025-11-07T10:02:25.054836+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/artemis_presentation.pdf",
+    "is_dir": false,
+    "size": 8233543,
+    "mtime_utc": "2025-11-07T10:02:19.596352+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ascend_presentation.ocr.json",
+    "is_dir": false,
+    "size": 1159,
+    "mtime_utc": "2025-11-07T10:03:29.530684+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ascend_presentation.pdf",
+    "is_dir": false,
+    "size": 346199,
+    "mtime_utc": "2025-11-07T10:03:29.035732+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ccmpp_2023_gateway_ind_env_presentation_strives.ocr.json",
+    "is_dir": false,
+    "size": 2044,
+    "mtime_utc": "2025-11-07T10:03:34.511983+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ccmpp_2023_gateway_ind_env_presentation_strives.pdf",
+    "is_dir": false,
+    "size": 3306710,
+    "mtime_utc": "2025-11-07T10:03:32.005002+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/cohenartemispresentation.ocr.json",
+    "is_dir": false,
+    "size": 1850,
+    "mtime_utc": "2025-11-07T10:03:38.165367+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/cohenartemispresentation.pdf",
+    "is_dir": false,
+    "size": 2877779,
+    "mtime_utc": "2025-11-07T10:03:37.486844+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/combined_mission_fact_sheets_finalv2_05302026_1207pm.ocr.json",
+    "is_dir": false,
+    "size": 2664,
+    "mtime_utc": "2025-11-07T10:05:29.034539+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/combined_mission_fact_sheets_finalv2_05302026_1207pm.pdf",
+    "is_dir": false,
+    "size": 647569,
+    "mtime_utc": "2025-11-07T10:05:26.812254+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/esdmd_fact_sheet.ocr.json",
+    "is_dir": false,
+    "size": 198,
+    "mtime_utc": "2025-11-07T10:05:30.683439+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/esdmd_fact_sheet.pdf",
+    "is_dir": false,
+    "size": 254310,
+    "mtime_utc": "2025-11-07T10:05:30.431985+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/eva_ops_101_for_artemis_3_external_teams.ocr.json",
+    "is_dir": false,
+    "size": 1949,
+    "mtime_utc": "2025-11-07T10:03:41.027198+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/eva_ops_101_for_artemis_3_external_teams.pdf",
+    "is_dir": false,
+    "size": 4604507,
+    "mtime_utc": "2025-11-07T10:03:39.546544+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/final_aas_aiaa_sfm_final_zoloty.ocr.json",
+    "is_dir": false,
+    "size": 1171,
+    "mtime_utc": "2025-11-07T10:03:43.083369+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/final_aas_aiaa_sfm_final_zoloty.pdf",
+    "is_dir": false,
+    "size": 834406,
+    "mtime_utc": "2025-11-07T10:03:42.642299+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/fs_2014_08_004_jsc_orion_quickfacts_web.ocr.json",
+    "is_dir": false,
+    "size": 196,
+    "mtime_utc": "2025-11-07T10:05:33.162856+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/fs_2014_08_004_jsc_orion_quickfacts_web.pdf",
+    "is_dir": false,
+    "size": 6410515,
+    "mtime_utc": "2025-11-07T10:05:31.189151+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/gateway_program_status_and_overview_22corrected.ocr.json",
+    "is_dir": false,
+    "size": 492,
+    "mtime_utc": "2025-11-07T10:03:48.024080+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/gateway_program_status_and_overview_22corrected.pdf",
+    "is_dir": false,
+    "size": 747655,
+    "mtime_utc": "2025-11-07T10:03:46.781028+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/gateway_sepforecasting_esww2023_whitman_sm.ocr.json",
+    "is_dir": false,
+    "size": 1060,
+    "mtime_utc": "2025-11-07T10:03:50.400019+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/gateway_sepforecasting_esww2023_whitman_sm.pdf",
+    "is_dir": false,
+    "size": 2496675,
+    "mtime_utc": "2025-11-07T10:03:50.067102+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/hagerty_2022.ocr.json",
+    "is_dir": false,
+    "size": 5557,
+    "mtime_utc": "2025-11-07T10:04:28.768277+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/hagerty_2022.pdf",
+    "is_dir": false,
+    "size": 13435069,
+    "mtime_utc": "2025-11-07T10:04:17.932850+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240.ocr.json",
+    "is_dir": false,
+    "size": 492,
+    "mtime_utc": "2025-11-07T10:04:30.385078+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2021_gateway_program_status_and_overview_iac_21_a3_2b_13_x66240.pdf",
+    "is_dir": false,
+    "size": 417403,
+    "mtime_utc": "2025-11-07T10:04:30.057764+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2022_manuscript_gateway_utilization_capabilities_and_status.ocr.json",
+    "is_dir": false,
+    "size": 394,
+    "mtime_utc": "2025-11-07T10:04:38.402847+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2022_manuscript_gateway_utilization_capabilities_and_status.pdf",
+    "is_dir": false,
+    "size": 253865,
+    "mtime_utc": "2025-11-07T10:04:37.518110+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2023_gateway_m_anderson_rev_a.ocr.json",
+    "is_dir": false,
+    "size": 981,
+    "mtime_utc": "2025-11-07T10:04:34.709914+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/iac_2023_gateway_m_anderson_rev_a.pdf",
+    "is_dir": false,
+    "size": 361707,
+    "mtime_utc": "2025-11-07T10:04:33.986036+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ieee_gateway_overview_final_100223.ocr.json",
+    "is_dir": false,
+    "size": 492,
+    "mtime_utc": "2025-11-07T10:04:39.814919+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/ieee_gateway_overview_final_100223.pdf",
+    "is_dir": false,
+    "size": 287143,
+    "mtime_utc": "2025-11-07T10:04:39.467393+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/nsrec2023_final.ocr.json",
+    "is_dir": false,
+    "size": 486,
+    "mtime_utc": "2025-11-07T10:04:40.844865+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/nsrec2023_final.pdf",
+    "is_dir": false,
+    "size": 280193,
+    "mtime_utc": "2025-11-07T10:04:40.629803+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_asymmetry_revisited_09.ocr.json",
+    "is_dir": false,
+    "size": 2345,
+    "mtime_utc": "2025-11-07T10:04:52.402678+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_asymmetry_revisited_09.pdf",
+    "is_dir": false,
+    "size": 4388646,
+    "mtime_utc": "2025-11-07T10:04:50.045860+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_at_ames.ocr.json",
+    "is_dir": false,
+    "size": 3279,
+    "mtime_utc": "2025-11-07T10:04:44.716689+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_at_ames.pdf",
+    "is_dir": false,
+    "size": 3857894,
+    "mtime_utc": "2025-11-07T10:04:42.946583+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_factsheet.ocr.json",
+    "is_dir": false,
+    "size": 388,
+    "mtime_utc": "2025-11-07T10:05:37.528829+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_factsheet.pdf",
+    "is_dir": false,
+    "size": 4068522,
+    "mtime_utc": "2025-11-07T10:05:35.808137+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_lhch_summary_larson_lininger_47amsv2.ocr.json",
+    "is_dir": false,
+    "size": 682,
+    "mtime_utc": "2025-11-07T10:04:55.013146+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_lhch_summary_larson_lininger_47amsv2.pdf",
+    "is_dir": false,
+    "size": 1542000,
+    "mtime_utc": "2025-11-07T10:04:53.893406+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_overview_fs_330121.ocr.json",
+    "is_dir": false,
+    "size": 198,
+    "mtime_utc": "2025-11-07T10:05:38.267157+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_overview_fs_330121.pdf",
+    "is_dir": false,
+    "size": 186472,
+    "mtime_utc": "2025-11-07T10:05:38.027607+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_recovery.ocr.json",
+    "is_dir": false,
+    "size": 198,
+    "mtime_utc": "2025-11-07T10:05:35.009710+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/orion_recovery.pdf",
+    "is_dir": false,
+    "size": 2892055,
+    "mtime_utc": "2025-11-07T10:05:34.075573+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/users_guide.ocr.json",
+    "is_dir": false,
+    "size": 1868,
+    "mtime_utc": "2025-11-07T10:04:58.375883+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/ocr/users_guide.pdf",
+    "is_dir": false,
+    "size": 1984032,
+    "mtime_utc": "2025-11-07T10:04:57.443534+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:08:36.764715+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19910008828.pdf",
+    "is_dir": false,
+    "size": 352848,
+    "mtime_utc": "2025-11-04T11:54:46.092179+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009588.pdf",
+    "is_dir": false,
+    "size": 396644,
+    "mtime_utc": "2025-11-04T11:55:20.799096+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009589.pdf",
+    "is_dir": false,
+    "size": 244323,
+    "mtime_utc": "2025-11-04T11:55:17.158362+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009591.pdf",
+    "is_dir": false,
+    "size": 533706,
+    "mtime_utc": "2025-11-04T11:55:26.948273+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009593.pdf",
+    "is_dir": false,
+    "size": 113345,
+    "mtime_utc": "2025-11-04T11:55:21.452795+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009594.pdf",
+    "is_dir": false,
+    "size": 103249,
+    "mtime_utc": "2025-11-04T11:55:13.031553+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009597.pdf",
+    "is_dir": false,
+    "size": 361345,
+    "mtime_utc": "2025-11-04T11:55:25.431972+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/19920009598.pdf",
+    "is_dir": false,
+    "size": 178606,
+    "mtime_utc": "2025-11-04T11:55:29.078749+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20140016869.pdf",
+    "is_dir": false,
+    "size": 928400,
+    "mtime_utc": "2025-11-04T11:57:21.755929+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20150010977.pdf",
+    "is_dir": false,
+    "size": 1343264,
+    "mtime_utc": "2025-11-04T11:56:09.737597+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20150018047.pdf",
+    "is_dir": false,
+    "size": 4419626,
+    "mtime_utc": "2025-11-04T11:57:27.235854+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20160001443.pdf",
+    "is_dir": false,
+    "size": 2622581,
+    "mtime_utc": "2025-11-04T11:57:30.485748+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20190000011.pdf",
+    "is_dir": false,
+    "size": 4028775,
+    "mtime_utc": "2025-11-04T11:57:14.440203+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/20190030294.pdf",
+    "is_dir": false,
+    "size": 1163002,
+    "mtime_utc": "2025-11-04T11:56:42.648351+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/2023-NSREC-Poster.pdf",
+    "is_dir": false,
+    "size": 847052,
+    "mtime_utc": "2025-11-04T11:55:48.418919+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/2024_AAS_McCGei.pdf",
+    "is_dir": false,
+    "size": 17613062,
+    "mtime_utc": "2025-11-04T11:57:46.601390+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/AAS20649_Artemis1_Trajectory_Design_Optimization.pdf",
+    "is_dir": false,
+    "size": 1175249,
+    "mtime_utc": "2025-11-04T11:57:39.864324+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/AAS_23_138.pdf",
+    "is_dir": false,
+    "size": 9205584,
+    "mtime_utc": "2025-11-04T11:56:47.985530+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/AAS_23_138_presentation_FINAL.pdf",
+    "is_dir": false,
+    "size": 8050657,
+    "mtime_utc": "2025-11-04T11:56:49.999583+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf",
+    "is_dir": false,
+    "size": 11181317,
+    "mtime_utc": "2025-11-04T11:57:10.553519+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/AAS_24_174_Orion_Artemis_I_Entry_Performance.pptx",
+    "is_dir": false,
+    "size": 5918389,
+    "mtime_utc": "2025-11-04T11:57:12.676227+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Abstract-Hirsh_Orion_BFS.docx",
+    "is_dir": false,
+    "size": 20586,
+    "mtime_utc": "2025-11-04T11:57:16.840532+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Agrawal_Abbott Presentation.pdf",
+    "is_dir": false,
+    "size": 10871067,
+    "mtime_utc": "2025-11-04T11:55:53.978519+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Artemis Presentation.pdf",
+    "is_dir": false,
+    "size": 8266328,
+    "mtime_utc": "2025-11-04T11:55:45.303087+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Artemis and Ethics Lessons Learned.pdf",
+    "is_dir": false,
+    "size": 330167,
+    "mtime_utc": "2025-11-04T11:55:51.037679+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Artemis-Gateway for Town Hall v7.pdf",
+    "is_dir": false,
+    "size": 10142025,
+    "mtime_utc": "2025-11-04T11:56:14.691271+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Artemis1-History Rev 1.pdf",
+    "is_dir": false,
+    "size": 4979515,
+    "mtime_utc": "2025-11-04T11:57:38.472437+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Ascend presentation.pdf",
+    "is_dir": false,
+    "size": 382523,
+    "mtime_utc": "2025-11-04T11:55:47.044144+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/CCMPP 2023 Gateway Ind Env Presentation - STRIVES.pdf",
+    "is_dir": false,
+    "size": 3296375,
+    "mtime_utc": "2025-11-04T11:56:15.302012+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Cohenartemispresentation.pdf",
+    "is_dir": false,
+    "size": 2872081,
+    "mtime_utc": "2025-11-04T11:53:10.620270+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/EVA Ops 101 for Artemis 3 External Teams.pdf",
+    "is_dir": false,
+    "size": 4594830,
+    "mtime_utc": "2025-11-04T11:55:47.243369+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/EVA Ops for Science_A3 Science Team_ECR-STRIVES.pptx",
+    "is_dir": false,
+    "size": 4102039,
+    "mtime_utc": "2025-11-04T11:55:49.831454+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/FSW2023_Orion_BFS_Hirsh_final.pptx",
+    "is_dir": false,
+    "size": 1511925,
+    "mtime_utc": "2025-11-04T11:57:21.118158+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Final_AAS_AIAA_SFM_Final_Zoloty.pdf",
+    "is_dir": false,
+    "size": 846942,
+    "mtime_utc": "2025-11-04T11:56:41.670167+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Gateway Program Status and Overview_22corrected.pdf",
+    "is_dir": false,
+    "size": 755181,
+    "mtime_utc": "2025-11-04T11:53:13.971454+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Gateway_SEPForecasting_ESWW2023_Whitman_sm.pdf",
+    "is_dir": false,
+    "size": 2495509,
+    "mtime_utc": "2025-11-04T11:56:29.861705+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Hagerty 2022.pdf",
+    "is_dir": false,
+    "size": 13499773,
+    "mtime_utc": "2025-11-04T11:55:56.507949+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/IAC 2021 Gateway Program Status and Overview IAC-21-A3-2B-13-x66240.pdf",
+    "is_dir": false,
+    "size": 421555,
+    "mtime_utc": "2025-11-04T11:56:27.254290+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/IAC 2023 Gateway M Anderson Rev A.pdf",
+    "is_dir": false,
+    "size": 367306,
+    "mtime_utc": "2025-11-04T11:53:20.501979+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/IAC-2022-manuscript-Gateway Utilization Capabilities and Status.pdf",
+    "is_dir": false,
+    "size": 263879,
+    "mtime_utc": "2025-11-04T11:56:21.687358+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/IEEE - Gateway Overview FINAL 100223.pdf",
+    "is_dir": false,
+    "size": 291840,
+    "mtime_utc": "2025-11-04T11:53:17.520613+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/NSREC2023 final.pdf",
+    "is_dir": false,
+    "size": 284274,
+    "mtime_utc": "2025-11-04T11:55:52.377488+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Orion at Ames.pdf",
+    "is_dir": false,
+    "size": 3896008,
+    "mtime_utc": "2025-11-04T11:57:15.342484+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Orion_Asymmetry_Revisited_09.pdf",
+    "is_dir": false,
+    "size": 4405274,
+    "mtime_utc": "2025-11-04T11:57:07.915660+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Orion_LHCH_Summary_Larson_Lininger_47AMSv2.pdf",
+    "is_dir": false,
+    "size": 1574439,
+    "mtime_utc": "2025-11-04T11:57:28.331702+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/Users Guide.pdf",
+    "is_dir": false,
+    "size": 1975694,
+    "mtime_utc": "2025-11-06T12:54:51.210691+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/artemis-i-reference-guide-inter.pdf",
+    "is_dir": false,
+    "size": 6577043,
+    "mtime_utc": "2025-11-04T11:53:01.141871+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/artemis_plan-20200921.pdf",
+    "is_dir": false,
+    "size": 36927385,
+    "mtime_utc": "2025-11-04T11:52:57.878140+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/chunks",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T12:53:03.249448+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/chunks/metadata.json",
+    "is_dir": false,
+    "size": 1765889,
+    "mtime_utc": "2025-11-05T11:08:14.279315+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/chunks/metadata.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T12:53:03.249169+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/chunks/sample_metadata.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T12:53:03.249374+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/combined-mission-fact-sheets-finalv2-05302026-1207pm.pdf",
+    "is_dir": false,
+    "size": 705102,
+    "mtime_utc": "2025-11-04T11:53:08.103815+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/esdmd-fact-sheet.pdf",
+    "is_dir": false,
+    "size": 283200,
+    "mtime_utc": "2025-11-04T11:53:04.272116+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/fs-2014-08-004-jsc-orion_quickfacts-web.pdf",
+    "is_dir": false,
+    "size": 6423243,
+    "mtime_utc": "2025-11-04T11:53:26.474568+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/orion-recovery.pdf",
+    "is_dir": false,
+    "size": 2916361,
+    "mtime_utc": "2025-11-04T11:53:32.688556+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/orion_factsheet.pdf",
+    "is_dir": false,
+    "size": 4175045,
+    "mtime_utc": "2025-11-04T11:53:23.337609+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "corpus/raw/orion_overview_fs_330121.pdf",
+    "is_dir": false,
+    "size": 195107,
+    "mtime_utc": "2025-11-04T11:53:29.702735+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:08:46.516483+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/dataset.counts",
+    "is_dir": false,
+    "size": 50,
+    "mtime_utc": "2025-11-06T13:45:20.316111+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/dataset_manifest.json",
+    "is_dir": false,
+    "size": 2686,
+    "mtime_utc": "2025-11-10T11:36:08.098037+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/distill_stats.json",
+    "is_dir": false,
+    "size": 189,
+    "mtime_utc": "2025-11-09T15:26:48.624349+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/eval.jsonl",
+    "is_dir": false,
+    "size": 66539,
+    "mtime_utc": "2025-11-10T19:53:35.136292+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/eval_challenge.jsonl",
+    "is_dir": false,
+    "size": 65951,
+    "mtime_utc": "2025-11-09T22:13:51.439233+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:48.018479+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0/README.md",
+    "is_dir": false,
+    "size": 353,
+    "mtime_utc": "2025-11-04T14:38:48.018612+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0/dev",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:40.578694+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0/schema.json",
+    "is_dir": false,
+    "size": 410,
+    "mtime_utc": "2025-11-04T14:38:44.318691+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0/test",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:40.578774+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/nasa_eval_v0/train",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:38:40.578590+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/spaceqa_artemis.jsonl",
+    "is_dir": false,
+    "size": 17004,
+    "mtime_utc": "2025-11-06T10:48:29.323545+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/spaceqa_artemis_eval.jsonl",
+    "is_dir": false,
+    "size": 3703,
+    "mtime_utc": "2025-11-05T13:18:38.216893+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/spaceqa_artemis_train.jsonl",
+    "is_dir": false,
+    "size": 13316,
+    "mtime_utc": "2025-11-05T13:18:38.216763+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/spaceqa_skip_chunks.txt",
+    "is_dir": false,
+    "size": 2469,
+    "mtime_utc": "2025-11-06T10:48:29.323635+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/train.jsonl",
+    "is_dir": false,
+    "size": 694790,
+    "mtime_utc": "2025-11-09T15:26:48.620397+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/train.jsonl.sha256",
+    "is_dir": false,
+    "size": 83,
+    "mtime_utc": "2025-11-06T13:45:20.332022+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/val.jsonl",
+    "is_dir": false,
+    "size": 66539,
+    "mtime_utc": "2025-11-09T15:26:48.622635+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "data/val.jsonl.sha256",
+    "is_dir": false,
+    "size": 81,
+    "mtime_utc": "2025-11-06T13:45:20.340880+00:00",
+    "type": "data",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "datasets.yaml",
+    "is_dir": false,
+    "size": 890,
+    "mtime_utc": "2025-11-10T20:05:16.157231+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "eval_tuned.log",
+    "is_dir": false,
+    "size": 231333,
+    "mtime_utc": "2025-11-05T17:04:12.479899+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "finetune.log",
+    "is_dir": false,
+    "size": 526,
+    "mtime_utc": "2025-11-06T02:00:16.829363+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "logs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:31:05.133153+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "logs/eval-base-1531.log",
+    "is_dir": false,
+    "size": 24805,
+    "mtime_utc": "2025-11-04T14:42:21.512643+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:54:42.791334+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/llama.cpp",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T10:05:52.476687+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/llama.cpp/llama-binary",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T10:07:26.689597+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/llama.cpp/llama-binary/llama-cli",
+    "is_dir": false,
+    "size": 2261800,
+    "mtime_utc": "2025-11-09T10:07:26.691397+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/llama3.1-8b-instruct-q4_k_m.gguf",
+    "is_dir": false,
+    "size": 4920739168,
+    "mtime_utc": "2025-11-09T10:34:05.739973+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/student",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:54:58.317900+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/student/finetuned.gguf",
+    "is_dir": false,
+    "size": 4920739168,
+    "mtime_utc": "2025-11-09T10:34:05.739973+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/student/finetuned.gguf.json",
+    "is_dir": false,
+    "size": 1254,
+    "mtime_utc": "2025-11-10T11:54:58.317815+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/student/llama3.1-8b-instruct-q4_k_m.gguf",
+    "is_dir": false,
+    "size": 4920739168,
+    "mtime_utc": "2025-11-09T10:34:05.739973+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/teacher",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T10:13:09.045273+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "models/teacher/TinyLlama-1.1B-Chat.Q4_K_M.gguf",
+    "is_dir": false,
+    "size": 29,
+    "mtime_utc": "2025-11-09T10:13:09.045476+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "pdf_chunk_extractor.py",
+    "is_dir": false,
+    "size": 6616,
+    "mtime_utc": "2025-11-06T10:48:29.323717+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "poetry.lock",
+    "is_dir": false,
+    "size": 474210,
+    "mtime_utc": "2025-11-10T18:47:39.242224+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "pyproject.toml",
+    "is_dir": false,
+    "size": 1635,
+    "mtime_utc": "2025-11-10T18:47:25.683569+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:44:18.761194+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/base_model_eval",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:36:49.138517+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/base_model_eval/Base_Model_Eval.md",
+    "is_dir": false,
+    "size": 754,
+    "mtime_utc": "2025-11-04T14:36:42.074789+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/base_model_eval/render.sh",
+    "is_dir": false,
+    "size": 88,
+    "mtime_utc": "2025-11-04T14:36:49.138630+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/dataset_findings.json",
+    "is_dir": false,
+    "size": 588,
+    "mtime_utc": "2025-11-09T18:24:32.083012+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/dataset_report.md",
+    "is_dir": false,
+    "size": 359,
+    "mtime_utc": "2025-11-09T18:24:32.082294+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:54.698908+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220800",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:08:42.743654+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220800/examples.jsonl",
+    "is_dir": false,
+    "size": 74496,
+    "mtime_utc": "2025-11-09T22:08:42.715349+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220800/manifest.json",
+    "is_dir": false,
+    "size": 1194,
+    "mtime_utc": "2025-11-09T22:08:42.743583+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220800/metrics.json",
+    "is_dir": false,
+    "size": 1009,
+    "mtime_utc": "2025-11-09T22:08:42.714757+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220800/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:08:42.715696+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220853",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:08:53.654702+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220853/examples.jsonl",
+    "is_dir": false,
+    "size": 74508,
+    "mtime_utc": "2025-11-09T22:08:53.636485+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220853/manifest.json",
+    "is_dir": false,
+    "size": 1193,
+    "mtime_utc": "2025-11-09T22:08:53.654622+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220853/metrics.json",
+    "is_dir": false,
+    "size": 1009,
+    "mtime_utc": "2025-11-09T22:08:53.635997+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-220853/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:08:53.636750+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:13:29.116088+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328/examples.jsonl",
+    "is_dir": false,
+    "size": 74499,
+    "mtime_utc": "2025-11-09T22:13:28.924051+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328/manifest.json",
+    "is_dir": false,
+    "size": 1231,
+    "mtime_utc": "2025-11-09T22:13:29.116002+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328/metrics.json",
+    "is_dir": false,
+    "size": 1008,
+    "mtime_utc": "2025-11-09T22:13:28.923502+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:13:28.924330+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221328/report.pdf",
+    "is_dir": false,
+    "size": 72987,
+    "mtime_utc": "2025-11-09T22:13:29.101187+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:13:58.334760+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358/examples.jsonl",
+    "is_dir": false,
+    "size": 74503,
+    "mtime_utc": "2025-11-09T22:13:58.142860+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358/manifest.json",
+    "is_dir": false,
+    "size": 1251,
+    "mtime_utc": "2025-11-09T22:13:58.334670+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358/metrics.json",
+    "is_dir": false,
+    "size": 1008,
+    "mtime_utc": "2025-11-09T22:13:58.142288+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:13:58.143139+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-221358/report.pdf",
+    "is_dir": false,
+    "size": 72989,
+    "mtime_utc": "2025-11-09T22:13:58.320104+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224251",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:42:51.357540+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224251/examples.jsonl",
+    "is_dir": false,
+    "size": 74505,
+    "mtime_utc": "2025-11-09T22:42:51.305653+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224251/manifest.json",
+    "is_dir": false,
+    "size": 1193,
+    "mtime_utc": "2025-11-09T22:42:51.357416+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224251/metrics.json",
+    "is_dir": false,
+    "size": 1009,
+    "mtime_utc": "2025-11-09T22:42:51.304672+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224251/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:42:51.306205+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224257",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:42:57.570104+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224257/examples.jsonl",
+    "is_dir": false,
+    "size": 74491,
+    "mtime_utc": "2025-11-09T22:42:57.532160+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224257/manifest.json",
+    "is_dir": false,
+    "size": 1193,
+    "mtime_utc": "2025-11-09T22:42:57.569959+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224257/metrics.json",
+    "is_dir": false,
+    "size": 1008,
+    "mtime_utc": "2025-11-09T22:42:57.531101+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251109-224257/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-09T22:42:57.532710+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:06:36.039368+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516/examples.jsonl",
+    "is_dir": false,
+    "size": 74411,
+    "mtime_utc": "2025-11-10T12:06:35.741310+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516/manifest.json",
+    "is_dir": false,
+    "size": 5295,
+    "mtime_utc": "2025-11-10T12:06:36.039274+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516/metrics.json",
+    "is_dir": false,
+    "size": 1010,
+    "mtime_utc": "2025-11-10T12:06:35.740061+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-10T12:06:35.742187+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-115516/report.pdf",
+    "is_dir": false,
+    "size": 72995,
+    "mtime_utc": "2025-11-10T12:06:35.976708+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:20:21.155539+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718/examples.jsonl",
+    "is_dir": false,
+    "size": 74419,
+    "mtime_utc": "2025-11-10T12:20:20.851936+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718/manifest.json",
+    "is_dir": false,
+    "size": 5239,
+    "mtime_utc": "2025-11-10T12:20:21.155446+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718/metrics.json",
+    "is_dir": false,
+    "size": 1010,
+    "mtime_utc": "2025-11-10T12:20:20.850945+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718/report.md",
+    "is_dir": false,
+    "size": 109822,
+    "mtime_utc": "2025-11-10T12:20:20.852586+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-120718/report.pdf",
+    "is_dir": false,
+    "size": 72996,
+    "mtime_utc": "2025-11-10T12:20:21.089428+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:52:07.854330+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113/examples.jsonl",
+    "is_dir": false,
+    "size": 40456,
+    "mtime_utc": "2025-11-10T12:52:07.618154+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113/manifest.json",
+    "is_dir": false,
+    "size": 4910,
+    "mtime_utc": "2025-11-10T12:52:07.854162+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113/metrics.json",
+    "is_dir": false,
+    "size": 786,
+    "mtime_utc": "2025-11-10T12:52:07.616955+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113/report.md",
+    "is_dir": false,
+    "size": 47406,
+    "mtime_utc": "2025-11-10T12:52:07.619562+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125113/report.pdf",
+    "is_dir": false,
+    "size": 27071,
+    "mtime_utc": "2025-11-10T12:52:07.739874+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:53:25.459405+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231/examples.jsonl",
+    "is_dir": false,
+    "size": 40400,
+    "mtime_utc": "2025-11-10T12:53:25.140213+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231/manifest.json",
+    "is_dir": false,
+    "size": 4913,
+    "mtime_utc": "2025-11-10T12:53:25.459177+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231/metrics.json",
+    "is_dir": false,
+    "size": 776,
+    "mtime_utc": "2025-11-10T12:53:25.139284+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231/report.md",
+    "is_dir": false,
+    "size": 47306,
+    "mtime_utc": "2025-11-10T12:53:25.140934+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125231/report.pdf",
+    "is_dir": false,
+    "size": 26810,
+    "mtime_utc": "2025-11-10T12:53:25.292322+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:56:12.658403+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518/examples.jsonl",
+    "is_dir": false,
+    "size": 41045,
+    "mtime_utc": "2025-11-10T12:56:12.439097+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518/manifest.json",
+    "is_dir": false,
+    "size": 4910,
+    "mtime_utc": "2025-11-10T12:56:12.658274+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518/metrics.json",
+    "is_dir": false,
+    "size": 791,
+    "mtime_utc": "2025-11-10T12:56:12.437888+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518/report.md",
+    "is_dir": false,
+    "size": 48526,
+    "mtime_utc": "2025-11-10T12:56:12.440197+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125518/report.pdf",
+    "is_dir": false,
+    "size": 27564,
+    "mtime_utc": "2025-11-10T12:56:12.555861+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:58:20.052305+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725/examples.jsonl",
+    "is_dir": false,
+    "size": 49503,
+    "mtime_utc": "2025-11-10T12:58:19.580814+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725/manifest.json",
+    "is_dir": false,
+    "size": 4913,
+    "mtime_utc": "2025-11-10T12:58:20.052061+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725/metrics.json",
+    "is_dir": false,
+    "size": 1007,
+    "mtime_utc": "2025-11-10T12:58:19.579100+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725/report.md",
+    "is_dir": false,
+    "size": 63694,
+    "mtime_utc": "2025-11-10T12:58:19.582121+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-125725/report.pdf",
+    "is_dir": false,
+    "size": 35412,
+    "mtime_utc": "2025-11-10T12:58:19.855128+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:05:02.044495+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443/examples.jsonl",
+    "is_dir": false,
+    "size": 65737,
+    "mtime_utc": "2025-11-10T20:05:01.666013+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443/manifest.json",
+    "is_dir": false,
+    "size": 6245,
+    "mtime_utc": "2025-11-10T20:05:02.044364+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443/metrics.json",
+    "is_dir": false,
+    "size": 1010,
+    "mtime_utc": "2025-11-10T20:05:01.664364+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443/report.md",
+    "is_dir": false,
+    "size": 95180,
+    "mtime_utc": "2025-11-10T20:05:01.667355+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-195443/report.pdf",
+    "is_dir": false,
+    "size": 62285,
+    "mtime_utc": "2025-11-10T20:05:01.955916+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:24:34.974310+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530/examples.jsonl",
+    "is_dir": false,
+    "size": 65722,
+    "mtime_utc": "2025-11-10T20:24:34.453129+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530/manifest.json",
+    "is_dir": false,
+    "size": 6189,
+    "mtime_utc": "2025-11-10T20:24:34.973924+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530/metrics.json",
+    "is_dir": false,
+    "size": 1010,
+    "mtime_utc": "2025-11-10T20:24:34.451131+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530/report.md",
+    "is_dir": false,
+    "size": 95180,
+    "mtime_utc": "2025-11-10T20:24:34.455712+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200530/report.pdf",
+    "is_dir": false,
+    "size": 62284,
+    "mtime_utc": "2025-11-10T20:24:34.849331+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:24:57.131948+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804/examples.jsonl",
+    "is_dir": false,
+    "size": 65745,
+    "mtime_utc": "2025-11-10T20:24:56.803294+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804/manifest.json",
+    "is_dir": false,
+    "size": 6190,
+    "mtime_utc": "2025-11-10T20:24:57.131739+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804/metrics.json",
+    "is_dir": false,
+    "size": 1010,
+    "mtime_utc": "2025-11-10T20:24:56.801670+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804/report.md",
+    "is_dir": false,
+    "size": 95180,
+    "mtime_utc": "2025-11-10T20:24:56.804217+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval/20251110-200804/report.pdf",
+    "is_dir": false,
+    "size": 62287,
+    "mtime_utc": "2025-11-10T20:24:57.099696+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:19.966466+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251109-224418",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T22:44:18.868227+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251109-224418/compare.json",
+    "is_dir": false,
+    "size": 94767,
+    "mtime_utc": "2025-11-09T22:44:18.763736+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251109-224418/manifest.json",
+    "is_dir": false,
+    "size": 744,
+    "mtime_utc": "2025-11-09T22:44:18.868026+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251109-224418/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-09T22:44:18.764283+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251109-224418/report_compare.pdf",
+    "is_dir": false,
+    "size": 3050,
+    "mtime_utc": "2025-11-09T22:44:18.835881+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-122054",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:20:54.928256+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-122054/compare.json",
+    "is_dir": false,
+    "size": 94767,
+    "mtime_utc": "2025-11-10T12:20:54.903981+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-122054/manifest.json",
+    "is_dir": false,
+    "size": 1036,
+    "mtime_utc": "2025-11-10T12:20:54.928181+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-122054/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T12:20:54.904286+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-122054/report_compare.pdf",
+    "is_dir": false,
+    "size": 3050,
+    "mtime_utc": "2025-11-10T12:20:54.906964+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125404",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:54:05.047738+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125404/compare.json",
+    "is_dir": false,
+    "size": 28798,
+    "mtime_utc": "2025-11-10T12:54:04.856223+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125404/manifest.json",
+    "is_dir": false,
+    "size": 1036,
+    "mtime_utc": "2025-11-10T12:54:05.047238+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125404/report_compare.md",
+    "is_dir": false,
+    "size": 5784,
+    "mtime_utc": "2025-11-10T12:54:04.857024+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125404/report_compare.pdf",
+    "is_dir": false,
+    "size": 2768,
+    "mtime_utc": "2025-11-10T12:54:04.866460+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125846",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:58:46.401498+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125846/compare.json",
+    "is_dir": false,
+    "size": 38117,
+    "mtime_utc": "2025-11-10T12:58:46.315014+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125846/manifest.json",
+    "is_dir": false,
+    "size": 1036,
+    "mtime_utc": "2025-11-10T12:58:46.401240+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125846/report_compare.md",
+    "is_dir": false,
+    "size": 5786,
+    "mtime_utc": "2025-11-10T12:58:46.316464+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-125846/report_compare.pdf",
+    "is_dir": false,
+    "size": 3013,
+    "mtime_utc": "2025-11-10T12:58:46.326483+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202512",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:25:12.995937+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202512/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:25:12.993900+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202512/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:25:12.994124+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202512/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:25:12.996537+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202520",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:25:20.683137+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202520/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:25:20.681099+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202520/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:25:20.681329+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202520/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:25:20.683724+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202620",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:26:20.059054+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202620/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:26:20.056949+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202620/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:26:20.057200+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202620/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:26:20.059676+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202641",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:26:41.515270+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202641/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:26:41.512827+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202641/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:26:41.513459+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202641/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:26:41.515867+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202728",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:27:28.048812+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202728/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:27:28.046104+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202728/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:27:28.046482+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202728/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:27:28.049483+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202746",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:27:46.379144+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202746/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:27:46.377072+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202746/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:27:46.377345+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202746/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:27:46.379744+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202819",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:19.986706+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202819/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:28:19.966880+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202819/manifest.json",
+    "is_dir": false,
+    "size": 1089,
+    "mtime_utc": "2025-11-10T20:28:19.986616+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202819/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:28:19.967151+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/20251110-202819/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:28:19.969602+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/manual",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:25:47.453047+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/manual/compare.json",
+    "is_dir": false,
+    "size": 77319,
+    "mtime_utc": "2025-11-10T20:25:47.416440+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/manual/report_compare.md",
+    "is_dir": false,
+    "size": 5798,
+    "mtime_utc": "2025-11-10T20:25:47.416767+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/eval_compare/manual/report_compare.pdf",
+    "is_dir": false,
+    "size": 3043,
+    "mtime_utc": "2025-11-10T20:25:47.453676+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/model_compared",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T14:36:53.110408+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/model_compared/Model_Compared.md",
+    "is_dir": false,
+    "size": 800,
+    "mtime_utc": "2025-11-04T14:36:46.061428+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "reports/model_compared/render.sh",
+    "is_dir": false,
+    "size": 86,
+    "mtime_utc": "2025-11-04T14:36:53.110525+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:09:33.403113+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251104-195617",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T18:56:17.846725+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T19:19:39.593976+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/metrics",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T19:19:38.622093+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/metrics/general.json",
+    "is_dir": false,
+    "size": 736,
+    "mtime_utc": "2025-11-04T19:19:38.619693+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/metrics/spaceqa.json",
+    "is_dir": false,
+    "size": 138,
+    "mtime_utc": "2025-11-04T19:19:38.622146+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/plots",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T19:19:39.563398+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/plots/general_accuracy.png",
+    "is_dir": false,
+    "size": 16239,
+    "mtime_utc": "2025-11-04T19:19:39.527289+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/plots/spaceqa_metrics.png",
+    "is_dir": false,
+    "size": 9961,
+    "mtime_utc": "2025-11-04T19:19:39.565087+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/run.json",
+    "is_dir": false,
+    "size": 83,
+    "mtime_utc": "2025-11-04T19:19:39.594130+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/samples",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-04T19:19:38.622202+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/samples/general_samples.csv",
+    "is_dir": false,
+    "size": 106598,
+    "mtime_utc": "2025-11-04T19:19:38.621973+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251104-195617/base/samples/spaceqa_samples.jsonl",
+    "is_dir": false,
+    "size": 1363,
+    "mtime_utc": "2025-11-04T19:19:38.622285+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251105-164814",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-05T15:48:14.108092+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251105-164814/tuned",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-05T15:48:14.108085+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251105-172021",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-05T16:20:21.001563+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251105-172021/tuned",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-05T16:20:21.001560+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251107-115911",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T10:59:11.344385+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251107-115911/finetune",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T10:59:11.344380+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251107-130039",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T12:00:39.227190+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251107-130039/finetune",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-07T12:00:39.227188+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251109-152901",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T14:29:01.793671+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251109-152901/distill",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T14:29:01.793670+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/20251109-194229",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:42:29.989194+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-194229/training",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:42:52.762383+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-194229/training/checkpoints",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:42:30.422817+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-194229/training/logs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T18:42:52.705762+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-194229/training/logs/step_log.jsonl",
+    "is_dir": false,
+    "size": 3999,
+    "mtime_utc": "2025-11-09T18:42:52.705540+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-194229/training/manifest.json",
+    "is_dir": false,
+    "size": 1570,
+    "mtime_utc": "2025-11-09T18:42:52.762239+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T19:20:59.343101+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/dataset",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T19:20:59.350851+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/dataset/train.jsonl",
+    "is_dir": false,
+    "size": 694790,
+    "mtime_utc": "2025-11-09T19:20:59.347452+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/dataset/val.jsonl",
+    "is_dir": false,
+    "size": 66539,
+    "mtime_utc": "2025-11-09T19:20:59.351035+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T12:23:03.425576+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T19:20:34.740871+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_1000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T18:58:51.841369+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_10000.pt",
+    "is_dir": false,
+    "size": 155002549,
+    "mtime_utc": "2025-11-09T19:20:35.127390+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_2000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:02:24.905737+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_3000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:05:33.922764+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_4000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:07:42.594805+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_5000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:09:51.196610+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_6000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:11:59.899955+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_7000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:14:08.736048+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_8000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:16:17.527328+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/checkpoints/step_9000.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-09T19:18:26.281466+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/export.json",
+    "is_dir": false,
+    "size": 998,
+    "mtime_utc": "2025-11-10T12:23:03.425439+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/logs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-09T19:20:35.156599+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/logs/step_log.jsonl",
+    "is_dir": false,
+    "size": 458236,
+    "mtime_utc": "2025-11-09T19:20:35.155825+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/20251109-195516/training/manifest.json",
+    "is_dir": false,
+    "size": 1589,
+    "mtime_utc": "2025-11-09T19:20:35.214099+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "runs/tiny",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T14:09:41.929256+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/checkpoints",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T13:46:10.330190+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/checkpoints/step_0025.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-06T13:45:47.793504+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/checkpoints/step_0050.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-06T13:45:56.071606+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/checkpoints/step_0075.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-06T13:46:03.725121+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/checkpoints/step_0100.pt",
+    "is_dir": false,
+    "size": 155002523,
+    "mtime_utc": "2025-11-06T13:46:10.607116+00:00",
+    "type": "artifact",
+    "is_large": true,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/logs",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-06T14:09:41.928918+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/logs/step_log.jsonl",
+    "is_dir": false,
+    "size": 0,
+    "mtime_utc": "2025-11-06T14:09:41.928774+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "runs/tiny/run.json",
+    "is_dir": false,
+    "size": 91,
+    "mtime_utc": "2025-11-06T14:09:41.929193+00:00",
+    "type": "artifact",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": true
+  },
+  {
+    "path": "scripts",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T11:08:14.353979+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/abx_inventory.py",
+    "is_dir": false,
+    "size": 5872,
+    "mtime_utc": "2025-11-10T18:33:25.093785+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/bootstrap_py311.sh",
+    "is_dir": false,
+    "size": 187,
+    "mtime_utc": "2025-11-04T11:12:30.240263+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/configure_abx_baseline.sh",
+    "is_dir": false,
+    "size": 599,
+    "mtime_utc": "2025-11-04T11:12:30.240340+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/diag.sh",
+    "is_dir": false,
+    "size": 308,
+    "mtime_utc": "2025-11-04T11:12:30.240412+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/doctor.sh",
+    "is_dir": false,
+    "size": 1094,
+    "mtime_utc": "2025-11-04T11:12:30.240490+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/enable_retrieval.sh",
+    "is_dir": false,
+    "size": 281,
+    "mtime_utc": "2025-11-06T10:48:29.325455+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/env_bootstrap.sh",
+    "is_dir": false,
+    "size": 216,
+    "mtime_utc": "2025-11-04T11:12:30.240640+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/generate_spaceqa_sft.py",
+    "is_dir": false,
+    "size": 19058,
+    "mtime_utc": "2025-11-06T16:55:00.069376+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/install_project.sh",
+    "is_dir": false,
+    "size": 334,
+    "mtime_utc": "2025-11-04T11:12:30.240712+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/install_vllm.sh",
+    "is_dir": false,
+    "size": 117,
+    "mtime_utc": "2025-11-04T11:12:30.240778+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/launch_vllm_base.sh",
+    "is_dir": false,
+    "size": 333,
+    "mtime_utc": "2025-11-06T10:48:29.325684+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/launch_vllm_tuned.sh",
+    "is_dir": false,
+    "size": 410,
+    "mtime_utc": "2025-11-06T10:48:29.325791+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/make_dummy_spaceqa.sh",
+    "is_dir": false,
+    "size": 411,
+    "mtime_utc": "2025-11-04T11:12:30.240999+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/merge_lora.py",
+    "is_dir": false,
+    "size": 677,
+    "mtime_utc": "2025-11-04T11:12:30.241070+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/run_eval_base.sh",
+    "is_dir": false,
+    "size": 184,
+    "mtime_utc": "2025-11-04T11:12:30.241138+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/run_eval_tuned.sh",
+    "is_dir": false,
+    "size": 221,
+    "mtime_utc": "2025-11-04T11:12:30.241211+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/runtime_pins.sh",
+    "is_dir": false,
+    "size": 626,
+    "mtime_utc": "2025-11-04T11:12:30.241293+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/verify_vllm.sh",
+    "is_dir": false,
+    "size": 68,
+    "mtime_utc": "2025-11-04T11:12:30.241370+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "scripts/wire_tuned_in_config.sh",
+    "is_dir": false,
+    "size": 514,
+    "mtime_utc": "2025-11-04T11:12:30.241456+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.628007+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/__init__.py",
+    "is_dir": false,
+    "size": 38,
+    "mtime_utc": "2025-11-04T11:12:30.241587+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_audit_answers.py",
+    "is_dir": false,
+    "size": 2789,
+    "mtime_utc": "2025-11-10T11:13:30.459176+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_cli_eval.py",
+    "is_dir": false,
+    "size": 1345,
+    "mtime_utc": "2025-11-10T18:41:38.185361+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_cli_import.py",
+    "is_dir": false,
+    "size": 1017,
+    "mtime_utc": "2025-11-06T16:59:35.954710+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_cli_teacher.py",
+    "is_dir": false,
+    "size": 2927,
+    "mtime_utc": "2025-11-07T15:18:01.653134+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_compare.py",
+    "is_dir": false,
+    "size": 2119,
+    "mtime_utc": "2025-11-04T11:12:30.241662+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_config.py",
+    "is_dir": false,
+    "size": 410,
+    "mtime_utc": "2025-11-04T11:12:30.241732+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_dataset_ctx_ids.py",
+    "is_dir": false,
+    "size": 3984,
+    "mtime_utc": "2025-11-10T11:13:00.574763+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_datasets.py",
+    "is_dir": false,
+    "size": 345,
+    "mtime_utc": "2025-11-06T17:00:26.033407+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_distill_offline.py",
+    "is_dir": false,
+    "size": 3987,
+    "mtime_utc": "2025-11-07T15:17:11.803145+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_export_to_gguf.py",
+    "is_dir": false,
+    "size": 5125,
+    "mtime_utc": "2025-11-10T18:49:16.696708+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_flags_contract.py",
+    "is_dir": false,
+    "size": 1158,
+    "mtime_utc": "2025-11-06T12:16:54.387767+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_metrics.py",
+    "is_dir": false,
+    "size": 486,
+    "mtime_utc": "2025-11-04T11:12:30.241877+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_pipeline_eval.py",
+    "is_dir": false,
+    "size": 5749,
+    "mtime_utc": "2025-11-10T18:42:29.349041+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_retrieval.py",
+    "is_dir": false,
+    "size": 432,
+    "mtime_utc": "2025-11-04T11:12:30.241948+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_teacher_runner.py",
+    "is_dir": false,
+    "size": 2695,
+    "mtime_utc": "2025-11-10T18:42:13.827052+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tests/test_vllm_adapter.py",
+    "is_dir": false,
+    "size": 958,
+    "mtime_utc": "2025-11-04T11:12:30.242018+00:00",
+    "type": "test",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tools",
+    "is_dir": true,
+    "size": 0,
+    "mtime_utc": "2025-11-10T20:28:52.622032+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  },
+  {
+    "path": "tools/export_to_gguf.py",
+    "is_dir": false,
+    "size": 18043,
+    "mtime_utc": "2025-11-10T18:41:10.213781+00:00",
+    "type": "code",
+    "is_large": false,
+    "is_cache": false,
+    "is_orphan": false
+  }
+]

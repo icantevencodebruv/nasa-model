@@ -1,43 +1,45 @@
-paths:
-  raw_pdf_dir: corpus/raw
-  ocr_pdf_dir: corpus/ocr
-  extract_dir: corpus/extract
-  fused_dir: corpus/fused
-  chunks_dir: corpus/chunks
-  data_dir: data
-  reports_dir: reports
-  runs_dir: runs
-ocr:
-  mode: auto
-  dpi: 300
-  lang: eng
-  page_text_threshold_chars: 20
-  zone_detection: true
+chunk:
+  overlap: 200
+  protect_captions: true
+  size: 1200
 fusion:
   policy: prefer_native
   tie_break: cleaner_string
-chunk:
-  size: 1200
-  overlap: 200
-  protect_captions: true
-schema:
-  type: sft_qa
-  max_seq_len: 2048
-  split: "90/10"
-  disjoint_by_doc_id: true
 gates:
   caption_coverage: 1.0
-  enforce_coverage: true
   enforce_cleanliness: true
-  enforce_token_fit: true
-  enforce_disjoint_splits: true
+  enforce_coverage: true
   enforce_determinism: true
+  enforce_disjoint_splits: true
+  enforce_token_fit: true
+ocr:
+  dpi: 300
+  lang: eng
+  mode: auto
+  page_text_threshold_chars: 20
+  zone_detection: true
+paths:
+  chunks_dir: corpus/chunks
+  data_dir: data
+  extract_dir: corpus/extract
+  fused_dir: corpus/fused
+  ocr_pdf_dir: corpus/ocr
+  raw_pdf_dir: corpus/raw
+  reports_dir: reports
+  runs_dir: runs
+schema:
+  disjoint_by_doc_id: true
+  max_seq_len: 2048
+  split: 90/10
+  type: sft_qa
+teacher:
+  model_path: models/student/finetuned.gguf
 trainer:
-  tiny_steps: 100
   checkpoint_every: 25
-  seed: 1337
-  mps_probe: true
-  mps_dtype: bfloat16
   dataloader:
     num_workers: 0
     persistent_workers: false
+  mps_dtype: bfloat16
+  mps_probe: true
+  seed: 1337
+  tiny_steps: 100

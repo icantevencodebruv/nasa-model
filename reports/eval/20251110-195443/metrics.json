@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "count": 21,
+    "exact_match": 0.0,
+    "token_f1": 0.385005,
+    "rouge_l": 0.330092,
+    "avg_latency": 29.437076,
+    "length": {
+      "ref_avg_tokens": 109.333333,
+      "ref_avg_chars": 695.095238,
+      "pred_avg_tokens": 220.238095,
+      "pred_avg_chars": 1412.380952
+    },
+    "overlap": {
+      "threshold": 0.55,
+      "avg_ratio": 0.437167,
+      "high_overlap_fraction": 0.238095
+    },
+    "failures": 21
+  },
+  "length_buckets": {
+    "medium": {
+      "count": 21,
+      "exact_match": 0.0,
+      "token_f1": 0.385005,
+      "rouge_l": 0.330092
+    }
+  },
+  "overlap_buckets": {
+    "low": {
+      "count": 16,
+      "exact_match": 0.0,
+      "token_f1": 0.377115,
+      "rouge_l": 0.318575
+    },
+    "high": {
+      "count": 5,
+      "exact_match": 0.0,
+      "token_f1": 0.410253,
+      "rouge_l": 0.366946
+    }
+  },
+  "failure_buckets": [
+    {
+      "bucket": "medium|low",
+      "count": 16
+    },
+    {
+      "bucket": "medium|high",
+      "count": 5
+    }
+  ]
+}

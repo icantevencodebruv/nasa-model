@@ -1,0 +1,27 @@
+{
+  "stage": "eval_compare",
+  "timestamp_utc": "2025-11-10T20:28:19.969630+00:00",
+  "started_utc": "2025-11-10T20:28:19.965806+00:00",
+  "cli_argv": [
+    "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/.venv/bin/abx",
+    "eval",
+    "compare",
+    "--a",
+    "reports/eval/20251110-195443",
+    "--b",
+    "reports/eval/20251110-200804",
+    "--pdf"
+  ],
+  "git_sha": "e38b27141b95f8dce045dc2f56204fba9643f443",
+  "inputs": {
+    "baseline_dir": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-195443",
+    "trained_dir": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval/20251110-200804"
+  },
+  "compare_json": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval_compare/20251110-202819/compare.json",
+  "report_md": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval_compare/20251110-202819/report_compare.md",
+  "report_pdf": "/Users/hugo/WORKPLACE/nasa-model-files/nasa-model-1/reports/eval_compare/20251110-202819/report_compare.pdf",
+  "timings": {
+    "duration_seconds": 0.004
+  },
+  "warnings": []
+}
