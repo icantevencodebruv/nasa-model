@@ -1,0 +1,45 @@
+{
+  "timestamp": "2025-11-11T11:25:10.850818+00:00",
+  "checkpoint_type": "wrong_architecture",
+  "compatibility": {
+    "matched_keys": 0,
+    "missing_keys": 291,
+    "unexpected_keys": 5,
+    "total_expected": 291,
+    "missing_ratio": 1.0
+  },
+  "sample_missing_keys": [
+    "lm_head.weight",
+    "model.embed_tokens.weight",
+    "model.layers.0.input_layernorm.weight",
+    "model.layers.0.mlp.down_proj.weight",
+    "model.layers.0.mlp.gate_proj.weight",
+    "model.layers.0.mlp.up_proj.weight",
+    "model.layers.0.post_attention_layernorm.weight",
+    "model.layers.0.self_attn.k_proj.weight",
+    "model.layers.0.self_attn.o_proj.weight",
+    "model.layers.0.self_attn.q_proj.weight"
+  ],
+  "sample_unexpected_keys": [
+    "classifier.bias",
+    "classifier.weight",
+    "embed.weight",
+    "layer_norm.bias",
+    "layer_norm.weight"
+  ],
+  "architecture": {
+    "base": {
+      "hidden_size": 4096,
+      "n_head": 32,
+      "vocab_size": 128256,
+      "num_layers": 32
+    },
+    "checkpoint": {
+      "hidden_size": null,
+      "n_head": null,
+      "vocab_size": null,
+      "num_layers": null
+    }
+  },
+  "recommendation": "Checkpoint has 291 missing keys (100.0%). This suggests training against wrong base model or corrupted checkpoint. Update abx/tune/lora_trainer.py to target the correct base model with proper LoRA modules."
+}
