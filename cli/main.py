@@ -3,17 +3,26 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
+import sys
 from dataclasses import asdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional, TypeVar
 
 import click
 import typer
+import yaml
 from rich import print as rprint
 from typer.core import TyperOption
 
+from abx.config.io import (
+    get_config_value,
+    load_yaml_file,
+    set_config_value,
+    write_yaml_atomic,
+)
 from abx.config.schema import (
     AbxConfig,
     BaseModelConfig,
@@ -36,13 +45,19 @@ from abx.pipeline import (
     audit_dataset as pipeline_audit_dataset,
     build_dataset as pipeline_build_dataset,
     chunk_fused_corpus,
+    run_distill as pipeline_run_distill,
     extract_native_channel,
     extract_ocr_channel,
     fuse_channels,
     load_pipeline_config as load_dataset_pipeline_config,
     ocr_sandwich_pdfs,
+    compare_evals as pipeline_compare_evals,
+    run_eval as pipeline_run_eval,
+    run_training,
     run_tiny_training,
+    teacher_dry_run as pipeline_teacher_dry_run,
 )
+from abx.pipeline.dataset_tools import backfill_context_ids
 from abx.pipeline.pdf_pipeline import PipelineError as PipelineStageError
 from abx.pipeline.docs import update_repo_docs
 from abx.report.figures import (
@@ -53,6 +68,7 @@ from abx.report.figures import (
 from abx.report.render import build_comparison_report, build_eval_report
 from abx.tune.data_prep import prepare_lora_datasets
 from abx.tune.lora_trainer import train_lora
+from abx.teacher.runner import build_teacher_engine
 from abx.utils.env import ensure_mps_available
 from abx.utils.logging import configure_logging, get_logger
 from abx.utils.seeding import set_global_seeds
@@ -63,16 +79,26 @@ app = typer.Typer(
     help="SpaceQA Artemis A/B evaluation and fine-tuning toolkit.",
     no_args_is_help=True,
 )
-
+configure_app = typer.Typer(
+    name="configure",
+    help="Configuration file helpers.",
+    invoke_without_command=True,
+    no_args_is_help=True,
+)
 pdf_app = typer.Typer(name="pdf", help="Offline PDF preparation workflow.")
 dataset_app = typer.Typer(name="dataset", help="Dataset assembly and auditing CLI.")
 train_app = typer.Typer(name="train", help="Training utilities for deterministic sanity runs.")
 repo_app = typer.Typer(name="repo", help="Repository documentation helpers.")
+teacher_app = typer.Typer(name="teacher", help="Offline teacher diagnostics and dry-runs.")
+eval_app = typer.Typer(name="eval", help="Deterministic student evaluation pipeline.")
 
 app.add_typer(pdf_app, name="pdf")
 app.add_typer(dataset_app, name="dataset")
 app.add_typer(train_app, name="train")
 app.add_typer(repo_app, name="repo")
+app.add_typer(teacher_app, name="teacher")
+app.add_typer(eval_app, name="eval")
+app.add_typer(configure_app, name="configure")
 
 
 _ORIGINAL_TY_OPTION_MAKE_METAVAR = TyperOption.make_metavar
@@ -154,7 +180,7 @@ def main(
     )
 
 
-@app.command("configure")
+@configure_app.callback()
 def configure_command(
     ctx: typer.Context,
     base_model_id: Optional[str] = typer.Option(
@@ -171,6 +197,8 @@ def configure_command(
     ),
 ) -> None:
     """Write or update abx.yml configuration file."""
+    if ctx.invoked_subcommand:
+        return
     config_path: Path = ctx.obj["config_path"]
     base_config = load_yaml_config(DEFAULTS_FILE)
     if config_path.exists():
@@ -191,6 +219,43 @@ def configure_command(
     config = AbxConfig.model_validate(base_config)
     save_yaml_config(config.dump_dict(), config_path)
     typer.echo(f"[green]Configuration written to {config_path}[/green]")
+
+
+@configure_app.command("set")
+def configure_set_command(
+    ctx: typer.Context,
+    key: str = typer.Option(..., "--key", help="Dotted key to update (e.g. eval.niche.dataset)."),
+    value: str = typer.Option(..., "--value", help="YAML-encoded value to assign."),
+) -> None:
+    """Set a configuration value by dotted path."""
+    config_path: Path = ctx.obj["config_path"]
+    config_data = load_yaml_file(config_path)
+    parsed_value = yaml.safe_load(value)
+    set_config_value(config_data, key, parsed_value)
+    write_yaml_atomic(config_path, config_data)
+    typer.echo(f"[green]Updated[/green] {key} in {config_path}")
+
+
+@configure_app.command("upgrade")
+def configure_upgrade_command(ctx: typer.Context) -> None:
+    """Upgrade configuration defaults for new dataset locations."""
+    config_path: Path = ctx.obj["config_path"]
+    config_data = load_yaml_file(config_path)
+    updated = False
+    dataset_value = get_config_value(config_data, "eval.niche.dataset")
+    if dataset_value and str(dataset_value) == "data/spaceqa_artemis.jsonl":
+        set_config_value(config_data, "eval.niche.dataset", "data/train.jsonl")
+        updated = True
+    val_dataset_value = get_config_value(config_data, "eval.niche.val_dataset")
+    if val_dataset_value is not None:
+        if str(val_dataset_value) != "data/val.jsonl":
+            set_config_value(config_data, "eval.niche.val_dataset", "data/val.jsonl")
+            updated = True
+    if updated:
+        write_yaml_atomic(config_path, config_data)
+        typer.echo(f"[green]Configuration upgraded[/green] in {config_path}")
+    else:
+        typer.echo(f"[yellow]No upgrades applied[/yellow]; configuration already current.")
 
 
 @pdf_app.command("ocr")
@@ -289,13 +354,25 @@ def pdf_chunk_command(
 @dataset_app.command("build")
 def dataset_build_command(
     ctx: typer.Context,
-    schema: Optional[str] = typer.Option(None, "--schema", help="Schema override: sft_qa|chat."),
-    split: Optional[str] = typer.Option(None, "--split", help="Doc-level split ratio (e.g. 90/10)."),
+    schema: Optional[str] = typer.Option(None, help="Schema override: sft_qa|chat."),
+    split: Optional[str] = typer.Option(None, help="Doc-level split ratio (e.g. 90/10)."),
+    legacy_answer: bool = typer.Option(
+        False,
+        "--legacy-answer",
+        is_flag=True,
+        help="Fill answers by truncating context instead of waiting for teacher distillation.",
+    ),
 ) -> None:
     """Build train/val datasets from chunk metadata."""
     pipeline_config = _load_pipeline_config(ctx)
     try:
-        splits = pipeline_build_dataset(pipeline_config, schema_type=schema, split_spec=split)
+        splits = pipeline_build_dataset(
+            pipeline_config,
+            schema_type=schema,
+            split_spec=split,
+            legacy_answer=legacy_answer,
+            cli_argv=sys.argv,
+        )
     except PipelineStageError as err:
         typer.echo(f"[red]Dataset build failed:[/red] {err}")
         raise typer.Exit(code=1)
@@ -306,11 +383,19 @@ def dataset_build_command(
 
 
 @dataset_app.command("audit")
-def dataset_audit_command(ctx: typer.Context) -> None:
+def dataset_audit_command(
+    ctx: typer.Context,
+    allow_requeue: bool = typer.Option(
+        False,
+        "--allow-requeue",
+        is_flag=True,
+        help="Exit success even if requeue items exist.",
+    ),
+) -> None:
     """Run deterministic dataset gate checks."""
     pipeline_config = _load_pipeline_config(ctx)
     try:
-        findings = pipeline_audit_dataset(pipeline_config)
+        findings = pipeline_audit_dataset(pipeline_config, allow_requeue=allow_requeue)
     except PipelineStageError as err:
         typer.echo(f"[red]Dataset audit failed:[/red] {err}")
         raise typer.Exit(code=1)
@@ -318,19 +403,371 @@ def dataset_audit_command(ctx: typer.Context) -> None:
     typer.echo(json.dumps(findings, indent=2))
 
 
-@train_app.command("tiny")
-def train_tiny_command(
+@dataset_app.command(
+    "distill",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def dataset_distill_command(
+    ctx: typer.Context,
+) -> None:
+    """Rebuild the dataset and run offline teacher distillation."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        extra_args = list(ctx.args)
+        subset = _extract_option(extra_args, ["--subset"], cast=int, default=None, option_name="--subset")
+        row_limit = _extract_option(extra_args, ["--num-docs", "--n"], cast=int, default=None, option_name="--num-docs")
+        max_per_doc = _extract_option(extra_args, ["--max-per-doc"], cast=int, default=None, option_name="--max-per-doc")
+        temperature = _extract_option(extra_args, ["--temperature"], cast=float, default=None, option_name="--temperature")
+        ctx_window = _extract_option(extra_args, ["--ctx-window"], cast=int, default=None, option_name="--ctx-window")
+        min_answer_chars = _extract_option(
+            extra_args,
+            ["--min-answer-chars"],
+            cast=int,
+            default=None,
+            option_name="--min-answer-chars",
+        )
+        max_overlap_ratio = _extract_option(
+            extra_args,
+            ["--max-overlap-ratio"],
+            cast=float,
+            default=None,
+            option_name="--max-overlap-ratio",
+        )
+        run_ctx = _create_run_context(pipeline_config.resolve_paths().runs_dir, "distill")
+        dataset_stage = run_ctx.root / "dataset"
+        stats = pipeline_run_distill(
+            pipeline_config,
+            subset=subset,
+            row_limit=row_limit,
+            max_per_doc=max_per_doc,
+            temperature=temperature,
+            ctx_window=ctx_window,
+            min_answer_chars=min_answer_chars,
+            max_overlap_ratio=max_overlap_ratio,
+            run_dir=run_ctx.stage_dir,
+            dataset_snapshot_dir=dataset_stage,
+            cli_argv=sys.argv,
+        )
+    except PipelineStageError as err:
+        typer.echo(f"[red]Dataset distillation failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"[green]Distillation complete[/green]: accepted={stats.accepted} generated={stats.generated} cache_hits={stats.cache_hits}"
+    )
+    typer.echo(
+        json.dumps(
+            {
+                "rejected": stats.rejected,
+                "split_counts": stats.split_counts,
+                "manifest": str((run_ctx.stage_dir / "manifest.json").resolve()),
+            },
+            indent=2,
+        )
+    )
+
+
+@dataset_app.command("migrate-ctx-ids")
+def dataset_migrate_context_ids_command(
+    ctx: typer.Context,
+    file: List[Path] = typer.Option(
+        [],
+        "--file",
+        help="Dataset JSONL file to migrate (repeat flag for multiple files).",
+    ),
+) -> None:
+    """Backfill missing context_ids fields in dataset JSONL files."""
+    pipeline_config = _load_pipeline_config(ctx)
+    resolved = pipeline_config.resolve_paths()
+    default_targets = [
+        resolved.data_dir / name
+        for name in ("train.jsonl", "val.jsonl")
+        if (resolved.data_dir / name).exists()
+    ]
+    targets = file or default_targets
+    if not targets:
+        typer.echo("[yellow]No dataset files found to migrate.[/yellow]")
+        return
+    for target in targets:
+        try:
+            backfill_context_ids(target)
+        except FileNotFoundError as err:
+            raise typer.BadParameter(str(err)) from err
+        typer.echo(f"[green]Backfilled context_ids[/green] in {target}")
+
+
+@teacher_app.command("check")
+def teacher_check_command(
+    ctx: typer.Context,
+    temperature: Optional[float] = typer.Option(None, "--temperature", help="Override teacher temperature for the check."),
+    ctx_window: Optional[int] = typer.Option(None, "--ctx-window", help="Override context window for the check."),
+) -> None:
+    """Verify teacher engine configuration and binaries."""
+    pipeline_config = _load_pipeline_config(ctx)
+    teacher_cfg = pipeline_config.teacher
+    updates: Dict[str, object] = {}
+    if temperature is not None:
+        updates["temperature"] = temperature
+    if ctx_window is not None:
+        updates["ctx_window"] = ctx_window
+    if updates:
+        teacher_cfg = teacher_cfg.model_copy(update=updates)
+    try:
+        engine = build_teacher_engine(teacher_cfg, pipeline_config.resolve_paths().root)
+    except PipelineStageError as err:
+        typer.echo(f"[red]Teacher check failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(json.dumps(engine.describe(), indent=2))
+
+
+@teacher_app.command(
+    "dry-run",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def teacher_dry_run_command(
+    ctx: typer.Context,
+) -> None:
+    """Run the teacher on a few docs and display gate decisions."""
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        extra_args = list(ctx.args)
+        num_docs = _extract_option(extra_args, ["--num-docs", "--n"], cast=int, default=5, option_name="--num-docs")
+        max_per_doc = _extract_option(extra_args, ["--max-per-doc"], cast=int, default=None, option_name="--max-per-doc")
+        temperature = _extract_option(extra_args, ["--temperature"], cast=float, default=None, option_name="--temperature")
+        ctx_window = _extract_option(extra_args, ["--ctx-window"], cast=int, default=None, option_name="--ctx-window")
+        results = pipeline_teacher_dry_run(
+            pipeline_config,
+            n_docs=num_docs,
+            max_per_doc=max_per_doc,
+            temperature=temperature,
+            ctx_window=ctx_window,
+        )
+    except PipelineStageError as err:
+        typer.echo(f"[red]Teacher dry-run failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    if not results:
+        typer.echo("[yellow]No chunk metadata available for dry-run.[/yellow]")
+        return
+    for idx, sample in enumerate(results, start=1):
+        status = sample.get("status", "unknown").upper()
+        reason = sample.get("reason", status)
+        typer.echo(
+            f"[{idx}] {sample['doc_id']}/{sample['chunk_id']} cache={sample['cached']} status={status}:{reason} "
+            f"overlap={sample.get('overlap', 0.0):.2f}"
+        )
+        preview = sample["answer"]
+        if len(preview) > 160:
+            preview = preview[:157].rstrip() + "..."
+        typer.echo(f"    {preview}")
+
+
+@train_app.command(
+    "smoke-test",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def train_smoke_test_command(
     ctx: typer.Context,
     resume: bool = typer.Option(False, "--resume", help="Resume from latest checkpoint if available."),
 ) -> None:
-    """Run the deterministic tiny training loop."""
+    """Run smoke test with TinyModel (100 steps, for CI/testing only)."""
+    typer.echo("⚠️  WARNING: This is a smoke test using TinyModel, not production training!")
     pipeline_config = _load_pipeline_config(ctx)
     try:
-        run_tiny_training(pipeline_config, resume=resume)
+        extra_args = list(ctx.args)
+        seed = _extract_option(
+            extra_args,
+            ["--seed", "-s"],
+            cast=int,
+            default=None,
+            option_name="--seed",
+        )
+        run_ctx = _create_run_context(pipeline_config.resolve_paths().runs_dir, "training")
+        summary = run_tiny_training(
+            pipeline_config,
+            resume=resume,
+            run_dir=run_ctx.stage_dir,
+            seed_override=seed,
+            cli_argv=sys.argv,
+        )
     except PipelineStageError as err:
         typer.echo(f"[red]Tiny training failed:[/red] {err}")
         raise typer.Exit(code=1)
-    typer.echo("[green]Tiny training completed[/green].")
+    typer.echo(
+        f"[green]Tiny training completed[/green]: train_rows={summary['train_rows']} val_rows={summary['val_rows']} "
+        f"manifest={summary['manifest']}"
+    )
+
+
+@train_app.command(
+    "full",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def train_full_command(
+    ctx: typer.Context,
+) -> None:
+    """DEPRECATED: Use 'abx train lora' instead."""
+    typer.echo("❌ DEPRECATED: 'abx train full' uses TinyModel, not a real model.", err=True)
+    typer.echo("   Use: abx train lora", err=True)
+    typer.echo("\nContinue anyway? (for debugging only)", err=True)
+    if not typer.confirm(""):
+        raise typer.Exit(1)
+
+    pipeline_config = _load_pipeline_config(ctx)
+    try:
+        extra_args = list(ctx.args)
+        seed = _extract_option(
+            extra_args,
+            ["--seed", "-s"],
+            cast=int,
+            default=None,
+            option_name="--seed",
+        )
+        run_ctx = _create_run_context(pipeline_config.resolve_paths().runs_dir, "training")
+        summary = run_training(
+            pipeline_config,
+            seed,
+            "full",
+            run_dir=run_ctx.stage_dir,
+            cli_argv=sys.argv,
+        )
+    except PipelineStageError as err:
+        typer.echo(f"[red]Full training failed:[/red] {err}")
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"[green]Full training completed[/green]: train_rows={summary['train_rows']} val_rows={summary['val_rows']} "
+        f"manifest={summary['manifest']}"
+    )
+
+
+@train_app.command(
+    "lora",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def train_lora_command(
+    ctx: typer.Context,
+) -> None:
+    """Fine-tune student model with LoRA on distilled dataset."""
+    pipeline_config = _load_pipeline_config(ctx)
+    resolved = pipeline_config.resolve_paths()
+
+    # Parse CLI arguments
+    extra_args = list(ctx.args)
+    seed = _extract_option(extra_args, ["--seed", "-s"], cast=int, default=None, option_name="--seed")
+    base_model = _extract_option(extra_args, ["--base-model"], cast=str, default=None, option_name="--base-model")
+    checkpoint = _extract_option(extra_args, ["--checkpoint"], cast=str, default=None, option_name="--checkpoint")
+
+    # Validate distilled dataset exists
+    train_path = resolved.data_dir / "train.jsonl"
+    val_path = resolved.data_dir / "val.jsonl"
+    if not train_path.exists() or not val_path.exists():
+        typer.echo("❌ Distilled dataset not found. Run 'abx dataset distill' first.", err=True)
+        raise typer.Exit(1)
+
+    # Load and validate samples from both splits
+    from abx.io.datasets import load_niche_dataset
+
+    train_samples = load_niche_dataset(train_path)
+    val_samples = load_niche_dataset(val_path)
+    all_samples = train_samples + val_samples
+
+    # Check all rows have distill_status="ok"
+    # Note: NicheSample objects don't have distill_status; we check the raw JSONL
+    def _count_pending(path: Path) -> int:
+        pending = 0
+        with path.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    row = json.loads(line)
+                    if row.get("distill_status") != "ok":
+                        pending += 1
+        return pending
+
+    pending_train = _count_pending(train_path)
+    pending_val = _count_pending(val_path)
+    total_pending = pending_train + pending_val
+    if total_pending > 0:
+        typer.echo(f"❌ {total_pending} rows not distilled. Run 'abx dataset distill' to complete.", err=True)
+        raise typer.Exit(1)
+
+    # Resolve base model
+    base_model_id = base_model or pipeline_config.tuning.base_model
+    if not base_model_id:
+        typer.echo("❌ No base model specified. Add tuning.base_model to datasets.yaml or use --base-model", err=True)
+        raise typer.Exit(1)
+
+    typer.echo(f"🚀 Starting LoRA training: {base_model_id}")
+    typer.echo(f"   Train: {len(train_samples)} samples")
+    typer.echo(f"   Val:   {len(val_samples)} samples")
+
+    # Prepare tokenizer and chunk lookup
+    chunk_meta = load_chunk_metadata(resolved.chunks_dir)
+    chunk_lookup = {chunk.chunk_id: chunk.text for chunk in chunk_meta}
+    tokenizer = _prepare_tokenizer(base_model_id)
+
+    # Prepare datasets
+    train_dataset, eval_dataset = prepare_lora_datasets(
+        samples=all_samples,
+        tokenizer=tokenizer,
+        max_length=pipeline_config.schema_cfg.max_seq_len,
+        val_split=pipeline_config.tuning.val_split,
+        seed=seed or pipeline_config.project.seed,
+        context_lookup=chunk_lookup,
+    )
+
+    # Setup output directory
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    output_dir = Path(checkpoint) if checkpoint else (resolved.runs_dir / timestamp / "lora_training")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Run LoRA training
+    try:
+        result, tokenizer = train_lora(
+            base_model_id=base_model_id,
+            output_dir=output_dir,
+            train_dataset=train_dataset,
+            eval_dataset=eval_dataset,
+            config=pipeline_config.tuning,
+        )
+    except Exception as err:
+        typer.echo(f"[red]LoRA training failed:[/red] {err}")
+        raise typer.Exit(code=1)
+
+    # Save tokenizer
+    checkpoint_dir = output_dir / "checkpoints"
+    tokenizer.save_pretrained(checkpoint_dir)
+
+    # Write manifest
+    manifest = {
+        "stage": "lora_training",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "base_model": base_model_id,
+        "checkpoint_dir": str(checkpoint_dir),
+        "best_val_loss": result.best_val_loss,
+        "final_train_loss": result.final_train_loss,
+        "tuning_config": {
+            "rank": pipeline_config.tuning.rank,
+            "alpha": pipeline_config.tuning.alpha,
+            "dropout": pipeline_config.tuning.dropout,
+            "target_modules": pipeline_config.tuning.target_modules,
+            "lr": pipeline_config.tuning.lr,
+        },
+        "dataset": {
+            "train_samples": len(train_samples),
+            "val_samples": len(val_samples),
+        },
+    }
+
+    manifest_path = output_dir / "manifest.json"
+    with manifest_path.open("w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    typer.echo(f"✅ Training complete!")
+    typer.echo(f"   Checkpoint: {checkpoint_dir}")
+    typer.echo(f"   Best val loss: {result.best_val_loss:.4f}")
+
+    # Auto-export to GGUF
+    if typer.confirm("\n📦 Export to GGUF?", default=True):
+        export_gguf_after_training(checkpoint_dir, base_model_id, output_dir, pipeline_config)
 
 
 @repo_app.command("docs")
@@ -339,6 +776,95 @@ def repo_docs_command(ctx: typer.Context) -> None:
     pipeline_config = _load_pipeline_config(ctx)
     update_repo_docs(pipeline_config)
     typer.echo("[green]Repository docs refreshed[/green].")
+
+
+@eval_app.command(
+    "run",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def eval_run_command(
+    ctx: typer.Context,
+) -> None:
+    """Evaluate the student model on a JSONL set.
+
+    Options: --eval-file PATH, --n INT, --examples INT, --engine {llama.cpp,torch}, --pdf/--pdf=false.
+    """
+    parsed_args = _parse_eval_run_cli(list(ctx.args))
+    eval_file = Path(parsed_args.get("eval_file") or "data/eval.jsonl")
+    limit = parsed_args.get("n")
+    examples = parsed_args.get("examples")
+    pdf = parsed_args.get("pdf")
+    engine_name = parsed_args.get("engine")
+    if engine_name is not None:
+        engine_name = str(engine_name).strip().lower()
+        if engine_name not in {"llama.cpp", "torch"}:
+            raise typer.BadParameter("--engine must be either 'llama.cpp' or 'torch'.")
+    pipeline_config = _load_pipeline_config(ctx)
+    resolved = pipeline_config.resolve_paths()
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    out_dir = resolved.reports_dir / "eval" / timestamp
+    summary = pipeline_run_eval(
+        pipeline_config.student,
+        eval_file,
+        out_dir,
+        project_cfg=pipeline_config,
+        limit=limit if limit and limit > 0 else None,
+        example_count=max(0, examples if examples is not None else 20),
+        overlap_threshold=pipeline_config.distill.overlap_lcs_max,
+        make_pdf=bool(pdf),
+        cli_argv=sys.argv,
+        student_engine=engine_name,  # type: ignore[arg-type]
+        timeout_seconds=parsed_args.get("timeout_seconds"),
+    )
+    for warning in summary.get("warnings", []):
+        typer.echo(f"[yellow]Warning[/yellow]: {warning}")
+    typer.echo(
+        f"[green]Evaluation complete[/green]: dir={out_dir} "
+        f"EM={summary['summary']['exact_match']:.3f} "
+        f"F1={summary['summary']['token_f1']:.3f} "
+        f"ROUGE-L={summary['summary']['rouge_l']:.3f}"
+    )
+
+
+@eval_app.command(
+    "compare",
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def eval_compare_command(
+    ctx: typer.Context,
+) -> None:
+    """Compare two eval runs and emit diff artifacts.
+
+    Options: --a PATH, --b PATH, --out-dir PATH, --pdf/--pdf=false.
+    """
+    parsed_args = _parse_eval_compare_cli(list(ctx.args))
+    dir_a = parsed_args.get("dir_a") or os.environ.get("ABX_EVAL_COMPARE_A")
+    dir_b = parsed_args.get("dir_b") or os.environ.get("ABX_EVAL_COMPARE_B")
+    pdf = bool(parsed_args.get("pdf"))
+    out_dir_override = parsed_args.get("out_dir")
+    if not dir_a:
+        raise typer.BadParameter("Missing --a or ABX_EVAL_COMPARE_A for baseline eval directory.")
+    if not dir_b:
+        raise typer.BadParameter("Missing --b or ABX_EVAL_COMPARE_B for trained eval directory.")
+    pipeline_config = _load_pipeline_config(ctx)
+    resolved = pipeline_config.resolve_paths()
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    compare_dir = (Path(out_dir_override) if out_dir_override else (resolved.reports_dir / "eval_compare" / timestamp)).resolve()
+    summary = pipeline_compare_evals(
+        Path(dir_a),
+        Path(dir_b),
+        compare_dir,
+        make_pdf=pdf,
+        cli_argv=sys.argv,
+    )
+    for warning in summary.get("warnings", []):
+        typer.echo(f"[yellow]Warning[/yellow]: {warning}")
+    delta_f1 = summary["delta"]["token_f1"]["absolute"]
+    delta_em = summary["delta"]["exact_match"]["absolute"]
+    typer.echo(
+        f"[green]Comparison complete[/green]: dir={compare_dir} "
+        f"ΔEM={delta_em:+.3f} ΔF1={delta_f1:+.3f}"
+    )
 
 
 @app.command("eval-base")
@@ -355,7 +881,8 @@ def eval_base(
     ),
     mmlu_subjects_extra: List[str] = typer.Argument([], hidden=True, metavar=""),
 ) -> None:
-    """Run base model evaluations."""
+    """DEPRECATED: Use 'abx eval run' with datasets.yaml."""
+    typer.echo("⚠️  DEPRECATED: Use 'abx eval run' for new workflows", err=True)
     config, paths = _load_config(ctx)
 
     def _parse_subjects(values: List[str]) -> List[str]:
@@ -423,7 +950,8 @@ def finetune_command(
         help="Existing run directory to reuse; defaults to a new timestamped run.",
     ),
 ) -> None:
-    """Fine-tune the base model with LoRA on the niche dataset."""
+    """DEPRECATED: Use 'abx train lora' instead."""
+    typer.echo("⚠️  DEPRECATED: Use 'abx train lora' for new workflows", err=True)
     config, paths = _load_config(ctx)
     seed_info = set_global_seeds(config.project.seed)
     run_ctx = _create_run_context(paths.runs, "finetune", run_root)
@@ -472,7 +1000,8 @@ def eval_tuned(
         help="Existing run directory to reuse; defaults to a new timestamped run.",
     ),
 ) -> None:
-    """Evaluate the tuned model."""
+    """DEPRECATED: Use 'abx eval run' with datasets.yaml."""
+    typer.echo("⚠️  DEPRECATED: Use 'abx eval run' for new workflows", err=True)
     config, paths = _load_config(ctx)
     seed_info = set_global_seeds(config.project.seed)
     run_ctx = _create_run_context(paths.runs, "tuned", run_root)
@@ -526,7 +1055,8 @@ def report_command(
         help="Run directory containing base and tuned subfolders.",
     ),
 ) -> None:
-    """Generate PDF reports."""
+    """DEPRECATED: Use 'abx eval compare'."""
+    typer.echo("⚠️  DEPRECATED: Use 'abx eval compare' for new workflows", err=True)
     config, paths = _load_config(ctx)
     run_root = run_dir or _latest_run_dir(paths.runs)
     if run_root is None:
@@ -724,7 +1254,7 @@ def _build_manifest(
     manifest = {
         "project": config.project.model_dump(mode="json"),
         "stage": stage,
-        "timestamp": datetime.now().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "run_root": str(run_ctx.root.resolve()),
         "stage_dir": str(run_ctx.stage_dir.resolve()),
         "model": model_config.model_dump(mode="json"),
@@ -795,5 +1325,163 @@ def _prepare_tokenizer(model_id: str):
     return tok
 
 
+def export_gguf_after_training(
+    checkpoint_dir: Path,
+    base_model_id: str,
+    run_dir: Path,
+    config,
+):
+    """Auto-export LoRA checkpoint to GGUF."""
+    import subprocess
+
+    resolved = config.resolve_paths()
+    output_gguf = resolved.runs_dir / run_dir.name / "student_finetuned.gguf"
+
+    export_cmd = [
+        sys.executable,
+        "tools/export_to_gguf.py",
+        "--checkpoint",
+        str(checkpoint_dir),
+        "--base-hf",
+        base_model_id,
+        "--out",
+        str(output_gguf),
+        "--quant",
+        "Q4_K_M",
+        "--force",
+    ]
+
+    typer.echo(f"🔧 Exporting to {output_gguf}...")
+    result = subprocess.run(export_cmd, capture_output=True, text=True)
+
+    if result.returncode == 0:
+        typer.echo(f"✅ Export successful: {output_gguf}")
+        typer.echo("\nNext steps:")
+        typer.echo(f"  1. Update datasets.yaml → student.model_path: {output_gguf}")
+        typer.echo(f"  2. Run: abx eval run --eval-file data/val.jsonl --pdf")
+    else:
+        typer.echo("❌ Export failed:", err=True)
+        typer.echo(result.stderr, err=True)
+
+
 if __name__ == "__main__":
     app()
+_OPTION_ALIASES = {"--n": "--num-docs"}
+_T = TypeVar("_T")
+
+
+def _extract_bool_flag(args: List[str], option: str) -> Optional[bool]:
+    value: Optional[bool] = None
+    remaining: List[str] = []
+    idx = 0
+    truthy = {"1", "true", "yes", "on"}
+    falsy = {"0", "false", "no", "off"}
+    while idx < len(args):
+        token = args[idx]
+        if token == option:
+            value = True
+            idx += 1
+            continue
+        if token.startswith(f"{option}="):
+            candidate = token.split("=", 1)[1].lower()
+            if candidate in truthy:
+                value = True
+            elif candidate in falsy:
+                value = False
+            else:  # pragma: no cover - defensive input guard
+                raise typer.BadParameter(f"{option} expects a boolean value.")
+            idx += 1
+            continue
+        remaining.append(token)
+        idx += 1
+    args[:] = remaining
+    return value
+
+
+def _extract_option(
+    args: List[str],
+    aliases: List[str],
+    *,
+    cast: Callable[[str], _T],
+    default: _T,
+    option_name: str,
+) -> _T:
+    value = default
+    idx = 0
+    remaining: List[str] = []
+    while idx < len(args):
+        token = args[idx]
+        match = next((alias for alias in aliases if token == alias or token.startswith(f"{alias}=")), None)
+        if match is None:
+            remaining.append(token)
+            idx += 1
+            continue
+        if token.startswith(f"{match}="):
+            candidate = token.split("=", 1)[1]
+        else:
+            idx += 1
+            if idx >= len(args):
+                raise typer.BadParameter(f"Missing value for {option_name}")
+            candidate = args[idx]
+        try:
+            value = cast(candidate)
+        except ValueError as err:  # pragma: no cover - argument validation
+            raise typer.BadParameter(f"{option_name} expects a value of type {cast.__name__}") from err
+        idx += 1
+    args[:] = remaining
+    return value
+
+
+def _parse_eval_run_cli(extra_args: List[str]) -> Dict[str, Optional[object]]:
+    args = list(extra_args)
+    eval_file = _extract_option(args, ["--eval-file"], cast=str, default=None, option_name="--eval-file")
+    limit = _extract_option(args, ["--n"], cast=int, default=None, option_name="--n")
+    examples = _extract_option(args, ["--examples"], cast=int, default=None, option_name="--examples")
+    engine = _extract_option(args, ["--engine"], cast=str, default=None, option_name="--engine")
+    timeout_seconds = _extract_option(
+        args,
+        ["--timeout-seconds"],
+        cast=int,
+        default=None,
+        option_name="--timeout-seconds",
+    )
+    pdf = _extract_bool_flag(args, "--pdf")
+    if args:
+        raise typer.BadParameter(f"Unknown eval run arguments: {' '.join(args)}")
+    return {
+        "eval_file": eval_file,
+        "n": limit,
+        "examples": examples,
+        "engine": engine,
+        "pdf": pdf,
+        "timeout_seconds": timeout_seconds,
+    }
+
+
+def _parse_eval_compare_cli(extra_args: List[str]) -> Dict[str, Optional[str]]:
+    args = list(extra_args)
+    dir_a = _extract_option(args, ["--a"], cast=str, default=None, option_name="--a")
+    dir_b = _extract_option(args, ["--b"], cast=str, default=None, option_name="--b")
+    out_dir = _extract_option(args, ["--out-dir"], cast=str, default=None, option_name="--out-dir")
+    pdf = _extract_bool_flag(args, "--pdf")
+    if args:
+        raise typer.BadParameter(f"Unknown eval compare arguments: {' '.join(args)}")
+    return {
+        "dir_a": dir_a,
+        "dir_b": dir_b,
+        "out_dir": out_dir,
+        "pdf": pdf,
+    }
+
+
+def _apply_option_aliases(argv: list[str]) -> None:
+    for alias, target in _OPTION_ALIASES.items():
+        for idx in range(1, len(argv)):
+            arg = argv[idx]
+            if arg == alias:
+                argv[idx] = target
+            elif arg.startswith(f"{alias}="):
+                argv[idx] = f"{target}{arg[len(alias):]}"
+
+
+_apply_option_aliases(sys.argv)

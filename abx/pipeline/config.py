@@ -4,13 +4,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 import yaml
 from pydantic import BaseModel, Field
 
 
 DEFAULT_CONFIG_PATH = Path("datasets.yaml")
+
+
+class ProjectConfig(BaseModel):
+    """Project-wide defaults for deterministic runs."""
+
+    seed: int = 1337
 
 
 class PathConfig(BaseModel):
@@ -84,9 +90,114 @@ class TrainerConfig(BaseModel):
     )
 
 
+class TeacherConfig(BaseModel):
+    """Offline teacher generation settings."""
+
+    engine: Literal["llama.cpp", "stub"] = "llama.cpp"
+    model_path: Path = Path("models/student/llama3.1-8b-instruct-q4_k_m.gguf")
+    binary_path: Optional[Path] = None
+    adapter_path: Optional[Path] = None
+    seed: int = 0
+    ctx_window: int = Field(4096, alias="n_ctx")
+    n_gpu_layers: int = 1
+    max_tokens: int = 160
+    temperature: float = 0.0
+    top_p: float = 0.95
+    repeat_penalty: float = 1.10
+    stop: List[str] = Field(default_factory=lambda: ["</s>", "###", "User:", "Assistant:"])
+    timeout_seconds: int = 90
+    max_retries: int = 2
+
+
+class StudentConfig(BaseModel):
+    """Student inference configuration for eval + compare stages."""
+
+    engine: Literal["llama.cpp", "torch"] = "llama.cpp"
+    model_path: Path = Path("models/llama3.1-8b-instruct-q4_k_m.gguf")
+    binary_path: Optional[Path] = None
+    adapter_path: Optional[Path] = None
+    base_hf_repo: Optional[str] = "meta-llama/Meta-Llama-3.1-8B-Instruct"
+    export_quant: Optional[str] = "Q4_K_M"
+    seed: int = 0
+    ctx_window: int = Field(4096, alias="n_ctx")
+    n_gpu_layers: int = 1
+    max_tokens: int = 160
+    temperature: float = 0.1
+    top_p: float = 0.95
+    repeat_penalty: float = 1.10
+    stop: List[str] = Field(default_factory=lambda: ["</s>", "###", "User:", "Assistant:"])
+    timeout_seconds: int = 36000
+    max_retries: int = 1
+
+
+class DistillConfig(BaseModel):
+    """Teacher-student distillation settings and gates."""
+
+    prompt_template: str = (
+        "You are a NASA technical writer. Read the CONTEXT and produce a clear,\n"
+        "self-contained answer (2-4 sentences) that explains the key idea for a lay-but-curious audience.\n"
+        "Do not mention \"figure\", \"table\", page numbers, or captions. Do not quote verbatim.\n"
+        "Use consistent units and expand acronyms on first use.\n"
+        "CONTEXT:\n{{CONTEXT}}"
+    )
+    min_answer_chars: int = 80
+    max_answer_chars: int = 700
+    forbid_prefixes: List[str] = Field(default_factory=lambda: ["Figure", "Table"])
+    overlap_lcs_max: float = 0.55
+    overlap_ngram_max: float = 0.70
+    requeue_limit: int = 200
+    max_per_doc: int = 200
+
+
+class DatasetQualityConfig(BaseModel):
+    """Dataset-level quality gates for distilled answers."""
+
+    min_answer_chars: int = 80
+    min_prefix_chars: int = 2
+    max_overlap_ratio: float = 0.55
+
+
+class ModelTrainingConfig(BaseModel):
+    """Shared training schedule for deterministic trainers."""
+
+    max_steps: Optional[int] = None
+    batch_size: int = 2
+    lr: float = 3e-4
+    save_every: int = 25
+    eval_every: int = 100
+
+
+class ModelConfig(BaseModel):
+    """Model-level knobs surfaced to trainers."""
+
+    training: ModelTrainingConfig = Field(default_factory=ModelTrainingConfig)
+
+
+class TuningConfig(BaseModel):
+    """LoRA fine-tuning configuration."""
+
+    base_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    method: str = "lora"
+    rank: int = 8
+    alpha: int = 16
+    dropout: float = 0.05
+    target_modules: Optional[List[str]] = Field(default_factory=lambda: [
+        "q_proj", "k_proj", "v_proj", "o_proj",
+        "gate_proj", "up_proj", "down_proj"
+    ])
+    lr: float = 5e-5
+    epochs: int = 1
+    microbatch_size: int = 1
+    grad_accum_steps: int = 16
+    val_split: float = 0.05
+    early_stop_patience: int = 2
+    save_every: int = 500
+
+
 class PipelineConfig(BaseModel):
     """Composite configuration for the deterministic pipeline."""
 
+    project: ProjectConfig = Field(default_factory=ProjectConfig)
     paths: PathConfig = Field(default_factory=PathConfig)
     ocr: OCRConfig = Field(default_factory=OCRConfig)
     fusion: FusionConfig = Field(default_factory=FusionConfig)
@@ -94,6 +205,12 @@ class PipelineConfig(BaseModel):
     schema_cfg: SchemaConfig = Field(default_factory=SchemaConfig, alias="schema")
     gates: GateConfig = Field(default_factory=GateConfig)
     trainer: TrainerConfig = Field(default_factory=TrainerConfig)
+    teacher: TeacherConfig = Field(default_factory=TeacherConfig)
+    student: StudentConfig = Field(default_factory=StudentConfig)
+    distill: DistillConfig = Field(default_factory=DistillConfig)
+    dataset_quality: DatasetQualityConfig = Field(default_factory=DatasetQualityConfig)
+    model: ModelConfig = Field(default_factory=ModelConfig)
+    tuning: TuningConfig = Field(default_factory=TuningConfig)
     model_config = {"populate_by_name": True}
 
     def resolve_paths(self, root: Optional[Path] = None) -> "ResolvedPaths":

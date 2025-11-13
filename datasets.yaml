@@ -33,7 +33,9 @@ schema:
   split: 90/10
   type: sft_qa
 teacher:
-  model_path: models/student/finetuned.gguf
+  engine: llama.cpp
+  model_path: models/llama3.1-8b-instruct-q4_k_m.gguf
+  binary_path: models/llama.cpp/llama-binary/llama-cli
 trainer:
   checkpoint_every: 25
   dataloader:
@@ -43,3 +45,24 @@ trainer:
   mps_probe: true
   seed: 1337
   tiny_steps: 100
+tuning:
+  base_model: Qwen/Qwen2.5-1.5B-Instruct
+  method: lora
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  lr: 5.0e-05
+  epochs: 1
+  microbatch_size: 1
+  grad_accum_steps: 16
+  val_split: 0.05
+  early_stop_patience: 2
+  save_every: 500

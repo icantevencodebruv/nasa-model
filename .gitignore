@@ -7,6 +7,7 @@ data/**/*.jsonl         # keep sample only
 data/samples/**
 # Runs & checkpoints
 runs/**
+runs/_archive/**
 checkpoints/**
 logs/**
 # Caches
@@ -36,6 +37,18 @@ corpus/**/*.docx
 
 # Additional dataset formats
 data/*.jsonl
+
+# Reports and eval artifacts
+reports/**
+!reports/golden/
+!reports/golden/**/*.pdf
+
+# Keep export audit artifacts
+!reports/export_audit/
+
+# Keep eval artifacts
+!reports/eval/
+!reports/eval_compare/
 
 # Logs
 *.log

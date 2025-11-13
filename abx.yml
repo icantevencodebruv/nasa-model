@@ -1,3 +1,8 @@
+# DEPRECATED: Legacy vLLM workflow
+# Use datasets.yaml for all new pipelines
+# Commands using this config: abx finetune, abx eval-base, abx eval-tuned, abx report
+# These will be removed in v2.0
+
 project:
   name: spaceqa_artemis_ab
   seed: 42
@@ -37,7 +42,7 @@ eval:
   - truthfulqa_mc_100
   niche:
     name: spaceqa-artemis
-    dataset: data/spaceqa_artemis.jsonl
+    dataset: data/train.jsonl
     task_type: qa
     max_samples: 250
   decode_params:
